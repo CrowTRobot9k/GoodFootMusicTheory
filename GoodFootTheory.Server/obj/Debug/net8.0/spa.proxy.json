@@ -1,0 +1,10 @@
+{
+"SpaProxyServer": {
+"ServerUrl": "https://localhost:55369",
+"RedirectUrl": "",
+"LaunchCommand": "npm run dev",
+"WorkingDirectory": "C:\\Repositories\\GoodFootTheory\\GoodFootTheory.Server\\..\\goodfoottheory.client",
+"MaxTimeoutInSeconds": "120",
+"KeepRunning": "false"
+}
+}
