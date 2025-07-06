@@ -1,0 +1,15 @@
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\bin\Debug\net8.0\GoodFootTherory.SqlDb.deps.json
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\bin\Debug\net8.0\GoodFootTherory.SqlDb.runtimeconfig.json
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\bin\Debug\net8.0\GoodFootTherory.SqlDb.dll
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\bin\Debug\net8.0\GoodFootTherory.SqlDb.pdb
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\GoodFootTherory.SqlDb.csproj.AssemblyReference.cache
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\GoodFootTherory.SqlDb.GeneratedMSBuildEditorConfig.editorconfig
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\GoodFootTherory.SqlDb.AssemblyInfoInputs.cache
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\GoodFootTherory.SqlDb.AssemblyInfo.cs
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\GoodFootTherory.SqlDb.csproj.CoreCompileInputs.cache
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\GoodFootTherory.SqlDb.sourcelink.json
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\GoodFootTherory.SqlDb.dll
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\refint\GoodFootTherory.SqlDb.dll
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\GoodFootTherory.SqlDb.pdb
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\GoodFootTherory.SqlDb.genruntimeconfig.cache
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\ref\GoodFootTherory.SqlDb.dll
