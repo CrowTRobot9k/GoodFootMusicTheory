@@ -1,4 +1,4 @@
-@GoodFootTheory.Server_HostAddress = http://localhost:5055
+@GoodFootTheory.Server_HostAddress = http://localhost:5275
 
 GET {{GoodFootTheory.Server_HostAddress}}/weatherforecast/
 Accept: application/json

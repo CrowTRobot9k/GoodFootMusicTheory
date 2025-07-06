@@ -11,11 +11,10 @@
 using System;
 using System.Reflection;
 
-[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("6e157a7a-a55a-4a19-8ca3-4d16e75c3b90")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("GoodFootTheory.Server")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cc47a3367485f706a0194c19fe1a31f906b2b1e1")]
 [assembly: System.Reflection.AssemblyProductAttribute("GoodFootTheory.Server")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GoodFootTheory.Server")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

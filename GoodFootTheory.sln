@@ -5,7 +5,7 @@ VisualStudioVersion = 17.13.35931.197 d17.13
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "goodfoottheory.client", "goodfoottheory.client\goodfoottheory.client.esproj", "{A91717CD-0029-9EE6-11D9-7F63878E31B6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodFootTheory.Server", "GoodFootTheory.Server\GoodFootTheory.Server.csproj", "{90A6DB8C-9F0C-4BB1-9154-7ACBAEB0CFD1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodFootTheory.Server", "GoodFootTheory.Server\GoodFootTheory.Server.csproj", "{F8EEE079-8B63-44E8-9900-00F4E73A61B7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -19,15 +19,15 @@ Global
 		{A91717CD-0029-9EE6-11D9-7F63878E31B6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A91717CD-0029-9EE6-11D9-7F63878E31B6}.Release|Any CPU.Build.0 = Release|Any CPU
 		{A91717CD-0029-9EE6-11D9-7F63878E31B6}.Release|Any CPU.Deploy.0 = Release|Any CPU
-		{90A6DB8C-9F0C-4BB1-9154-7ACBAEB0CFD1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{90A6DB8C-9F0C-4BB1-9154-7ACBAEB0CFD1}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{90A6DB8C-9F0C-4BB1-9154-7ACBAEB0CFD1}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{90A6DB8C-9F0C-4BB1-9154-7ACBAEB0CFD1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F8EEE079-8B63-44E8-9900-00F4E73A61B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F8EEE079-8B63-44E8-9900-00F4E73A61B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F8EEE079-8B63-44E8-9900-00F4E73A61B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F8EEE079-8B63-44E8-9900-00F4E73A61B7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {D7AC924E-36A4-4C29-98D8-D5B889F1DE0E}
+		SolutionGuid = {D8A69238-E853-429C-9EDF-08134ECCBECC}
 	EndGlobalSection
 EndGlobal

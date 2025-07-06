@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\GoodFootTheory.Server.props" />
+</Project>
