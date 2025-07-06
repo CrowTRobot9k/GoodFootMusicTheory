@@ -95,6 +95,53 @@ values (s.Id,
 
 drop table if exists #scaleNotes
 
+merge Chord as t
+using 
+(
+	values 
+	('Major'),
+	('Minor')
+) as s (ChordName)
+on t.ChordName = s.ChordName
+when not matched then
+insert (ChordName)
+values (s.ChordName);
+
+CREATE TABLE #chordNotes (
+    [ChordName] NVARCHAR(50),
+    [Interval] INT
+);
+
+select 'Major',s.* into #chordNotes
+from 
+(
+	select 4,3	
+)s
+
+select 'Minor',s.* into #chordNotes
+from 
+(
+	select 4,3	
+)s
+
+merge ChordNote as t
+using 
+(
+	select s.Id, cn.ChordName, cn.Interval
+	from #chordNotes cn
+	join Chord c on cn.ChordName = s.ChordName
+) as s
+on t.ChordId = s.Id and t.Interval = s.Interval
+when not matched then insert
+(
+	ChordId,
+	Interval
+)
+values (s.Id,
+	s.Interval);
+
+drop table if exists #chordNotes
+
 
 
 
