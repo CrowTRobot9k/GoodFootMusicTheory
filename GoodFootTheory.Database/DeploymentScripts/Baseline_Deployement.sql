@@ -2,23 +2,23 @@
 using 
 (
 	values 
-	('A'),
-	('A#/Bb'),
-	('B'),
-	('C'),
-	('C#/Db'),
-	('D'),
-	('D#/Eb'),
-	('E'),
-	('F'),
-	('F#/Gb'),
-	('G'),
-	('G#/Ab')
-) as s (NoteName)
-on t.NoteName = s.NoteName
+	(1,'A'),
+	(2,'A#/Bb'),
+	(3,'B'),
+	(4,'C'),
+	(5,'C#/Db'),
+	(6,'D'),
+	(7,'D#/Eb'),
+	(8,'E'),
+	(9,'F'),
+	(10,'F#/Gb'),
+	(11,'G'),
+	(12,'G#/Ab')
+) as s (Id,NoteName)
+on t.Id = s.Id
 when not matched then
-insert (NoteName)
-values (s.NoteName);
+insert (Id,NoteName)
+values (s.Id,s.NoteName);
 
 merge MusicKey as t
 using 
