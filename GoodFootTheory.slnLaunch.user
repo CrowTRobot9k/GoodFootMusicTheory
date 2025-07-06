@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "GoodFootTheory.Server\\GoodFootTheory.Server.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "goodfoottheory.client\\goodfoottheory.client.esproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
