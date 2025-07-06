@@ -68,4 +68,7 @@
     <Build Include="Tables\MusicScale.sql" />
     <Build Include="Tables\MusicScaleNote.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="DeploymentScripts\Baseline_Deployement.sql" />
+  </ItemGroup>
 </Project>
