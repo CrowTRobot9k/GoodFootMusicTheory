@@ -1,0 +1,6 @@
+C:\Repositories\GoodFootTheory\GoodFootTheory.Database\bin\Debug\GoodFootTheory.Database.dacpac
+C:\Repositories\GoodFootTheory\GoodFootTheory.Database\bin\Debug\GoodFootTheory.Database.dll
+C:\Repositories\GoodFootTheory\GoodFootTheory.Database\bin\Debug\GoodFootTheory.Database.pdb
+C:\Repositories\GoodFootTheory\GoodFootTheory.Database\obj\Debug\GoodFootTheory.Database.sqlproj.AssemblyReference.cache
+C:\Repositories\GoodFootTheory\GoodFootTheory.Database\obj\Debug\GoodFootTheory.Database.dll
+C:\Repositories\GoodFootTheory\GoodFootTheory.Database\obj\Debug\GoodFootTheory.Database.pdb
