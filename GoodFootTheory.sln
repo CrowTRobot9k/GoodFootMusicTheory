@@ -15,6 +15,14 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodFootTheory.Domain", "Go
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodFootTherory.SqlDb", "GoodFootTherory.SqlDb\GoodFootTherory.SqlDb.csproj", "{A797CBBD-32F0-4CA9-A555-0633AD6E1399}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{582837C9-E3F2-4F70-BA6C-BF3D799E7984}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{A365A4C4-3F9C-4B59-95E1-6DDECD6084B9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodFootTheory.Infrastructure", "GoodFootTheory.Infrastructure\GoodFootTheory.Infrastructure.csproj", "{0D298ABD-C6D9-41DE-8F70-3C81D08B19B4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodFootTheory.Utility", "GoodFootTheory.Utility\GoodFootTheory.Utility.csproj", "{2466F7EC-9244-441D-ADF8-0DD6245F3937}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,14 +53,25 @@ Global
 		{A797CBBD-32F0-4CA9-A555-0633AD6E1399}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A797CBBD-32F0-4CA9-A555-0633AD6E1399}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A797CBBD-32F0-4CA9-A555-0633AD6E1399}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0D298ABD-C6D9-41DE-8F70-3C81D08B19B4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0D298ABD-C6D9-41DE-8F70-3C81D08B19B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0D298ABD-C6D9-41DE-8F70-3C81D08B19B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0D298ABD-C6D9-41DE-8F70-3C81D08B19B4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2466F7EC-9244-441D-ADF8-0DD6245F3937}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2466F7EC-9244-441D-ADF8-0DD6245F3937}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2466F7EC-9244-441D-ADF8-0DD6245F3937}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2466F7EC-9244-441D-ADF8-0DD6245F3937}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{A91717CD-0029-9EE6-11D9-7F63878E31B6} = {A365A4C4-3F9C-4B59-95E1-6DDECD6084B9}
 		{716D068A-BAF7-4EBA-901F-6B30175EFC9C} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{49A5E467-9B02-4544-A55D-A4E365994CF0} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{A797CBBD-32F0-4CA9-A555-0633AD6E1399} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{0D298ABD-C6D9-41DE-8F70-3C81D08B19B4} = {582837C9-E3F2-4F70-BA6C-BF3D799E7984}
+		{2466F7EC-9244-441D-ADF8-0DD6245F3937} = {582837C9-E3F2-4F70-BA6C-BF3D799E7984}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D8A69238-E853-429C-9EDF-08134ECCBECC}

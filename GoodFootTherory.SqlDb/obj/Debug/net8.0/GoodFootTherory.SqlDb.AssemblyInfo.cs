@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GoodFootTherory.SqlDb")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+339b2f6e1e1bcc1ff078038621a7a7c6a7186d58")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cff1e765367b1e93e01434195b980b1568547bc5")]
 [assembly: System.Reflection.AssemblyProductAttribute("GoodFootTherory.SqlDb")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GoodFootTherory.SqlDb")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

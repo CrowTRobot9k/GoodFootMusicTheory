@@ -13,3 +13,6 @@ C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\refint\Goo
 C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\GoodFootTherory.SqlDb.pdb
 C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\GoodFootTherory.SqlDb.genruntimeconfig.cache
 C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\ref\GoodFootTherory.SqlDb.dll
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\bin\Debug\net8.0\GoodFootTheory.Domain.dll
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\bin\Debug\net8.0\GoodFootTheory.Domain.pdb
+C:\Repositories\GoodFootTheory\GoodFootTherory.SqlDb\obj\Debug\net8.0\GoodFoot.B619F78F.Up2Date
