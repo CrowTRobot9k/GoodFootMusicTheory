@@ -7,7 +7,7 @@
         "Action": "Start"
       },
       {
-        "Path": "goodfoottheory.client\\goodfoottheory.client.esproj",
+        "Path": "GoodFootTheory.UI\\goodfoottheory.ui.esproj",
         "Action": "Start"
       }
     ]

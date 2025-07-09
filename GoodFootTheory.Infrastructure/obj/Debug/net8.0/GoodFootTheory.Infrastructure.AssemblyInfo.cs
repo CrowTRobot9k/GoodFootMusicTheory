@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GoodFootTheory.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0350b40eb97559ed5ebbd06471f39dbfbf570bac")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7f98aaf2c46f71fe052127f7da4e30b77ffcb7a7")]
 [assembly: System.Reflection.AssemblyProductAttribute("GoodFootTheory.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GoodFootTheory.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
