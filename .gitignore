@@ -1,1 +1,12 @@
 .vs/
+
+.GoodFootTheory.Domain/obj/Debug/
+
+.GoodFootTheory.Infrastructure/bin/
+.GoodFootTheory.Infrastructure/obj/Debug/
+
+.GoodFootTheory.Server/obj/Debug/
+
+.GoodFootTheory.Utility/obj/Debug/
+
+.GoodFootTherory.SqlDb/obj/Debug/
