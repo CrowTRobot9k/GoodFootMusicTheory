@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <SpaRoot>..\goodfoottheory.client</SpaRoot>
     <SpaProxyLaunchCommand>npm run dev</SpaProxyLaunchCommand>
-    <SpaProxyServerUrl>https://localhost:59032</SpaProxyServerUrl>
+    <SpaProxyServerUrl>https://localhost:61560</SpaProxyServerUrl>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,6 +1,6 @@
-@GoodFootTheory.Server_HostAddress = http://localhost:5275
+@VueTest.Server_HostAddress = http://localhost:5147
 
-GET {{GoodFootTheory.Server_HostAddress}}/weatherforecast/
+GET {{VueTest.Server_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###

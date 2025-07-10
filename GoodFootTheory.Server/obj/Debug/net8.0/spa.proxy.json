@@ -1,6 +1,6 @@
 {
 "SpaProxyServer": {
-"ServerUrl": "https://localhost:59032",
+"ServerUrl": "https://localhost:61560",
 "RedirectUrl": "",
 "LaunchCommand": "npm run dev",
 "WorkingDirectory": "C:\\Repositories\\GoodFootTheory\\GoodFootTheory.Server\\..\\goodfoottheory.client",
