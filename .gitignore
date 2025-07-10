@@ -1,5 +1,9 @@
 .vs/
 
+.GoodFootTheory.Database/bin/Debug/
+.GoodFootTheory.Database/obj/Debug/
+.GoodFootTheory.Domain/bin/Debug/
+
 .GoodFootTheory.Domain/obj/Debug/
 
 .GoodFootTheory.Infrastructure/bin/
