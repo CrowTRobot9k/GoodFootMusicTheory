@@ -1,18 +1,18 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import Home from './src/pages/Home.vue';
-import HelloWorld from './src/pages/HelloWorld.vue';
+import HomePage from './src/pages/HomePage.vue';
+import GuitarFretboard from './src/pages/GuitarFretboard.vue';
 import DrumSheets from './src/pages/DrumSheets.vue';
 
 const routes = [
   {
     path: '/',
     name: 'home',
-    component: Home,
+    component: HomePage,
   },
   {
     path: '/guitarfretboard',
     name: 'guitarfretboard',
-    component: HelloWorld,
+    component: GuitarFretboard,
   },
   {
     path: '/drumsheets',
