@@ -23,4 +23,8 @@
     <ProjectReference Include="..\GoodFootTherory.SqlDb\GoodFootTheory.SqlDb.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Models\" />
+  </ItemGroup>
+
 </Project>

@@ -6,9 +6,10 @@ using System.Threading.Tasks;
 
 namespace GoodFootTheory.Domain.Constants
 {
-    public class ChordNames
+    public static class ChordNames
     {
         public const string Major = "Major";
         public const string Minor = "Minor";
+        public static List<string> AllChordNames = new List<string> { Major, Minor };
     }
 }

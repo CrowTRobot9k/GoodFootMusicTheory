@@ -1,6 +1,6 @@
 ﻿using GoodFootTheory.Domain.Constants;
+using GoodFootTheory.Domain.DTOs;
 using GoodFootTheory.Infrastructure.Services;
-using GoodFootTheory.Server.Models;
 using GoodFootTheory.SqlDb.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
@@ -15,7 +15,7 @@ namespace GoodFootTheory.Server.Controllers
         {
             _musicTheoryService = new MusicTheoryService(logger, dbContext);
         }
-
+        //
         [HttpGet]
         [Route("GetGuitarFretboard")]
         public async Task<IActionResult> GetGuitarFretboard()

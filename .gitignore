@@ -408,3 +408,11 @@ FodyWeavers.xsd
 
 bin/
 obj/
+GoodFootTheory.Server/bin
+GoodFootTheory.Server/obj
+GoodFootTheory.Database/GoodFootTheory.Database.dbmdl
+GoodFootTheory.Database/GoodFootTheory.Database.jfm
+GoodFootTheory.Domain/obj
+GoodFootTheory.Infrastructure/obj
+GoodFootTherory.SqlDb/bin
+GoodFootTheory.Domain/bin
