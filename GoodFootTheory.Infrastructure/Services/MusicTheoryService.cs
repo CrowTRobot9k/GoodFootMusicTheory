@@ -53,8 +53,25 @@ namespace GoodFootTheory.Infrastructure.Services
         }
         public async Task<List<MusicNote>> GetNotes(List<string> notes)
         {
-            return notes.Any()? await _dbContext.MusicNotes.Where(i => notes.Contains(i.NoteName)).ToListAsync():
+            var musicNotes = notes.Any() ? await _dbContext.MusicNotes.Where(i => notes.Contains(i.NoteName)).ToListAsync() :
                 await _dbContext.MusicNotes.ToListAsync();
+
+            if (!notes.Any())
+            {
+                return musicNotes;
+            }
+
+            var retNotes = new List<MusicNote>();
+            foreach (var note in notes)
+            {
+                var musicNote = musicNotes.FirstOrDefault(i => i.NoteName == note);
+                if (musicNote != null)
+                {
+                    retNotes.Add(musicNote);
+                }
+            }
+
+            return retNotes;
         }
 
         public async Task<List<MusicNote>> GetTuning(List<string> notes, int numberStrings)
