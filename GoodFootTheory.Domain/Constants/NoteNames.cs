@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GoodFootTheory.Domain.Constants
 {
-    public static class Notes
+    public static class NoteNames
     {
         public const string A = "A";
         public const string ASharp = "A#";
