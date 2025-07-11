@@ -2,5 +2,7 @@
 
 GET {{VueTest.Server_HostAddress}}/weatherforecast/
 Accept: application/json
-
+###
+GET {{VueTest.Server_HostAddress}}/api/GuitarTheory/GetGuitarFretboard/
+Accept: application/json
 ###

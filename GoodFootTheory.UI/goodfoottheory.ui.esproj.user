@@ -6,7 +6,7 @@
   "name": "localhost (Chrome)",
   "type": "chrome",
   "request": "launch",
-  "url": "http://localhost:53528",
+  "url": "https://localhost:61560",
   "webRoot": "C:\\Repositories\\GoodFootTheory\\GoodFootTheory.UI"
 }</LaunchJsonTarget>
   </PropertyGroup>

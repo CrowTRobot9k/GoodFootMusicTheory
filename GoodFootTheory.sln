@@ -11,7 +11,7 @@ Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "GoodFootTheory.Database", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodFootTheory.Domain", "GoodFootTheory.Domain\GoodFootTheory.Domain.csproj", "{49A5E467-9B02-4544-A55D-A4E365994CF0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodFootTherory.SqlDb", "GoodFootTherory.SqlDb\GoodFootTherory.SqlDb.csproj", "{A797CBBD-32F0-4CA9-A555-0633AD6E1399}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodFootTheory.SqlDb", "GoodFootTherory.SqlDb\GoodFootTheory.SqlDb.csproj", "{A797CBBD-32F0-4CA9-A555-0633AD6E1399}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{582837C9-E3F2-4F70-BA6C-BF3D799E7984}"
 EndProject

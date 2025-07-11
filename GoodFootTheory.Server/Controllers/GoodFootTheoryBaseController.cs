@@ -1,4 +1,4 @@
-﻿using GoodFootTherory.SqlDb.Models;
+﻿using GoodFootTheory.SqlDb.Models;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using System.Net;

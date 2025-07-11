@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "wLYXU7PKXXg=",
+  "dgSpecHash": "5lSxGhSTdfk=",
   "success": true,
-  "projectFilePath": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTherory.SqlDb.csproj",
+  "projectFilePath": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTheory.SqlDb.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\peter\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\peter\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

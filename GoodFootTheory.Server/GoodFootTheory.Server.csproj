@@ -20,7 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GoodFootTheory.Infrastructure\GoodFootTheory.Infrastructure.csproj" />
-    <ProjectReference Include="..\GoodFootTherory.SqlDb\GoodFootTherory.SqlDb.csproj" />
+    <ProjectReference Include="..\GoodFootTherory.SqlDb\GoodFootTheory.SqlDb.csproj" />
   </ItemGroup>
 
 </Project>

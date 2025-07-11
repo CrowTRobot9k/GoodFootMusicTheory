@@ -1,7 +1,7 @@
 ﻿using GoodFootTheory.Domain.Constants;
 using GoodFootTheory.Domain.DTOs;
 using GoodFootTheory.Domain.Models;
-using GoodFootTherory.SqlDb.Models;
+using GoodFootTheory.SqlDb.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using System;

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GoodFootTheory.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e0c81ed0d91c852b11cd29035873c8f9a17486a9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4989f17ad3b057e5acd0e18c553b1cc089f52351")]
 [assembly: System.Reflection.AssemblyProductAttribute("GoodFootTheory.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GoodFootTheory.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

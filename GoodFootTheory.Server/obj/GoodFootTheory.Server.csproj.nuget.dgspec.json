@@ -109,8 +109,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTherory.SqlDb.csproj": {
-                "projectPath": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTherory.SqlDb.csproj"
+              "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTheory.SqlDb.csproj": {
+                "projectPath": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTheory.SqlDb.csproj"
               }
             }
           }
@@ -189,8 +189,8 @@
               "C:\\Repositories\\GoodFootTheory\\GoodFootTheory.Infrastructure\\GoodFootTheory.Infrastructure.csproj": {
                 "projectPath": "C:\\Repositories\\GoodFootTheory\\GoodFootTheory.Infrastructure\\GoodFootTheory.Infrastructure.csproj"
               },
-              "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTherory.SqlDb.csproj": {
-                "projectPath": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTherory.SqlDb.csproj"
+              "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTheory.SqlDb.csproj": {
+                "projectPath": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTheory.SqlDb.csproj"
               }
             }
           }
@@ -251,12 +251,12 @@
         }
       }
     },
-    "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTherory.SqlDb.csproj": {
+    "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTheory.SqlDb.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTherory.SqlDb.csproj",
-        "projectName": "GoodFootTherory.SqlDb",
-        "projectPath": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTherory.SqlDb.csproj",
+        "projectUniqueName": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTheory.SqlDb.csproj",
+        "projectName": "GoodFootTheory.SqlDb",
+        "projectPath": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTheory.SqlDb.csproj",
         "packagesPath": "C:\\Users\\peter\\.nuget\\packages\\",
         "outputPath": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\obj\\",
         "projectStyle": "PackageReference",

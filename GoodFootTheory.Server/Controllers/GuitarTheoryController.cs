@@ -1,7 +1,7 @@
 ﻿using GoodFootTheory.Domain.Constants;
 using GoodFootTheory.Infrastructure.Services;
 using GoodFootTheory.Server.Models;
-using GoodFootTherory.SqlDb.Models;
+using GoodFootTheory.SqlDb.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 

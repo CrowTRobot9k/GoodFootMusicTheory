@@ -1,4 +1,4 @@
-using GoodFootTherory.SqlDb.Models;
+using GoodFootTheory.SqlDb.Models;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
