@@ -53,29 +53,42 @@ CREATE TABLE #scaleNotes (
     [Interval] INT
 );
 
-select 'Major',s.* into #scaleNotes
-from 
-(
-	select 2,2,1,2,2,2,1	
-)s
+insert into #scaleNotes values 
+('Major',2),
+('Major',2),
+('Major',1),
+('Major',2),
+('Major',2),
+('Major',2),
+('Major',1)
 
-select 'Minor',s.* into #scaleNotes
-from 
-(
-	select 2,1,2,2,1,2,2	
-)s
+insert into #scaleNotes 
+values
+('Minor',2),
+('Minor',1),
+('Minor',2),
+('Minor',2),
+('Minor',1),
+('Minor',2),
+('Minor',2) 
 
-select 'HarmonicMinor',s.* into #scaleNotes
-from 
-(
-	select 2,1,2,2,1,3,2	
-)s
+insert into #scaleNotes values
+('Harmonic Minor',2),
+('Harmonic Minor',1),
+('Harmonic Minor',2),
+('Harmonic Minor',2),
+('Harmonic Minor',1),
+('Harmonic Minor',3),
+('Harmonic Minor',2)
 
-select 'Minor',s.* into #scaleNotes
-from 
-(
-	select 3,2,1,1,3,2	
-)s
+
+insert into #scaleNotes values
+('Pentatonic',3),
+('Pentatonic',2),
+('Pentatonic',1),
+('Pentatonic',1),
+('Pentatonic',3),
+('Pentatonic',2)
 
 merge MusicScaleNote as t
 using 
@@ -112,24 +125,20 @@ CREATE TABLE #chordNotes (
     [Interval] INT
 );
 
-select 'Major',s.* into #chordNotes
-from 
-(
-	select 4,3	
-)s
+insert into #chordNotes values
+('Major',4),
+('Major',3)
 
-select 'Minor',s.* into #chordNotes
-from 
-(
-	select 4,3	
-)s
+insert into #chordNotes values
+('Minor',3),
+('Minor',4)
 
 merge ChordNote as t
 using 
 (
-	select s.Id, cn.ChordName, cn.Interval
+	select c.Id, cn.ChordName, cn.Interval
 	from #chordNotes cn
-	join Chord c on cn.ChordName = s.ChordName
+	join Chord c on cn.ChordName = c.ChordName
 ) as s
 on t.ChordId = s.Id and t.Interval = s.Interval
 when not matched then insert
