@@ -6,3 +6,6 @@ Accept: application/json
 GET {{VueTest.Server_HostAddress}}/api/GuitarTheory/GetGuitarFretboard/
 Accept: application/json
 ###
+POST {{VueTest.Server_HostAddress}}/api/GuitarTheory/ViewGuitarFretboard/
+Accept: application/json
+###

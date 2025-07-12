@@ -54,6 +54,10 @@ export default defineConfig({
       '^/api/GuitarTheory/GetGuitarFretboard': {
         target,
         secure: false
+      },
+      '^/api/GuitarTheory/ViewGuitarFretboard': {
+        target,
+        secure: false
       }
     },
     port: parseInt(env.DEV_SERVER_PORT || '61560'),

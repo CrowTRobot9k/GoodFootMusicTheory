@@ -18,37 +18,31 @@ namespace GoodFootTheory.Infrastructure.Services
         {
         }
 
-        public async Task<GuitarVm> GetGuitarVm(List<string> notes, int numberOfFrets, int numberOfStrings)
+        public async Task<GuitarVm> GetGuitarVm(GetGuitarFretBoardModel getRequest)
         {
-            var allNotes = await _dbContext.MusicNotes.ToListAsync();
-            var tuning = await GetTuning(notes, numberOfStrings);
-            return new GuitarVm(allNotes, tuning, numberOfFrets);
-        }
+            if (!getRequest.OpenStringNoteNames.Any())
+            { 
+                getRequest.OpenStringNoteNames = new List<string> { NoteNames.E, NoteNames.A, NoteNames.D, NoteNames.G, NoteNames.B, NoteNames.E };
+            }
 
-        public async Task<GuitarVm> GetGuitarVmV2(GetGuitarFretBoardModel getRequest)
-        {
-            //todo: replace with params
-            //var scaleName = ScaleNames.Major;
-            //var currentNoteName = NoteNames.E;
-            //var currentChordName = "E Major";
             var tasks = new List<Task>();
-            var allNotesT =  _dbContext.MusicNotes.ToListAsync();
-            var scaleT = _dbContext.MusicScales.FirstOrDefaultAsync(s => s.ScaleName == getRequest.CurrentScaleName);
-            var rootNoteT = _dbContext.MusicNotes.FirstOrDefaultAsync(n => n.NoteName == getRequest.CurrentNoteName);
-            var chordT = _dbContext.Chords.FirstOrDefaultAsync(i => i.ChordName == getRequest.CurrentChordName);
-            var tuningT = GetTuning(getRequest.OpenStringNoteNames, getRequest.NumberOfStrings);
-            await Task.WhenAll(allNotesT,scaleT,rootNoteT,chordT,tuningT);
+            var allNotes = await _dbContext.MusicNotes.ToListAsync();
+            var scale = await _dbContext.MusicScales.FirstOrDefaultAsync(s => s.ScaleName == getRequest.CurrentScaleName);
+            var chord = await _dbContext.Chords.FirstOrDefaultAsync(i => i.ChordName == getRequest.CurrentChordName);
 
-            var model= new GuitarVm(allNotesT.Result.FindAll(i => getRequest.OpenStringNoteNames.Contains(i.NoteName)), 
-                tuningT.Result, getRequest.NumberOfFrets);
+            var rootNote = allNotes.FirstOrDefault(n => n.NoteName == getRequest.CurrentNoteName);
 
+            var tuning =await GetTuning(getRequest.OpenStringNoteNames, getRequest.NumberOfStrings);
 
-            model.NoteId = rootNoteT.Result.Id;
+            var model = new GuitarVm(allNotes.FindAll(i => getRequest.OpenStringNoteNames.Contains(i.NoteName)),
+                tuning, getRequest.NumberOfFrets);
+
+            model.NoteId = rootNote.Id;
             //take into account open string.
             model.NumberOfFrets = model.NumberOfFrets + 1;
-            model.Guitar = new Guitar(allNotesT.Result, model.Tuning, model.NumberOfFrets);
-            model.Guitar.ShowScale(rootNoteT.Result, scaleT.Result);
-            model.Guitar.ShowChord(allNotesT.Result, rootNoteT.Result, chordT.Result, model.CurrentFret);
+            model.Guitar = new Guitar(allNotes, model.Tuning, model.NumberOfFrets);
+            model.Guitar.ShowScale(rootNote, scale);
+            model.Guitar.ShowChord(allNotes, rootNote, chord, model.CurrentFret);
             return model;
         }
         public async Task<List<MusicNote>> GetNotes(List<string> notes)

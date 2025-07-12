@@ -10,8 +10,7 @@ namespace GoodFootTheory.Infrastructure.Services
 {
     public interface IMusicTheoryService
     {
-        Task<GuitarVm> GetGuitarVm(List<string> notes, int numberOfFrets, int numberOfStrings);
-        Task<GuitarVm> GetGuitarVmV2(GetGuitarFretBoardModel getRequest);
+        Task<GuitarVm> GetGuitarVm(GetGuitarFretBoardModel getRequest);
         Task<List<MusicNote>> GetNotes(List<string> notes);
         Task<List<MusicNote>> GetTuning(List<string> notes, int numberStrings);
     }

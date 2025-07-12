@@ -34,6 +34,22 @@ namespace GoodFootTheory.Server.Controllers
             }
         }
 
+        [HttpPost]
+        [Route("ViewGuitarFretboard")]
+        public async Task<IActionResult> ViewGuitarFretboard([FromBody] GetGuitarFretBoardModel getModel)
+        {
+            try
+            {
+                var model = await _musicTheoryService.GetGuitarVm(getModel);
+
+                return new JsonResult(model);
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(HandleUIException(ex));
+            }
+        }
+
 
     }
 }

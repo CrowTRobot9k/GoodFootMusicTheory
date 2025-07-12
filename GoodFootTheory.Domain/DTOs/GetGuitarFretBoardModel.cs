@@ -15,8 +15,7 @@ namespace GoodFootTheory.Domain.DTOs
         public string CurrentNoteName { get; set; } = NoteNames.E;
         public string CurrentChordName { get; set; } = ChordNames.Major;
         public string CurrentScaleName { get; set; } = ScaleNames.Major;
-
-        public List<string> OpenStringNoteNames { get; set; } = new List<string>();
+        public List<string> OpenStringNoteNames { get; set; } = new List<string> { NoteNames.E, NoteNames.A, NoteNames.D, NoteNames.G, NoteNames.B, NoteNames.E };
         public int NumberOfStrings { get; set; } = 6;
         public int NumberOfFrets { get; set; } = 12;
     }
