@@ -1,3 +1,19 @@
+
+<style scoped>
+  .v-text-field.v-text-field--solo .v-input__control {
+    min-height: 10px !important;
+  }
+
+  .v-label {
+    font-size: 10px !important;
+  }
+
+  .v-btn {
+    padding: 2px !important;
+    min-width:10px;
+  }
+</style>
+
 <script lang="ts">
   import { defineComponent } from 'vue';
   import { ref } from 'vue';
@@ -31,6 +47,8 @@
         numberOfFrets: 12
       });
 
+      const fretWidth = ref(100 / (getParams.numberOfFrets+4));
+      let fretStyle = 'width:' + fretWidth.value.toFixed(2) + '%; margin:2px;';
 
       return {
         loading: true,
@@ -39,6 +57,7 @@
         numStringsOptions: [4, 5, 6, 7, 8, 9, 10, 11, 12],
         numFretsOptions: [12, 24],
         errorMessage: errorMessage,
+        fretStyle: fretStyle
       };
     },
     async created() {
@@ -78,10 +97,13 @@
 
           if (response.status == 200) {
             this.fretBoard = await response.json();
+            let fretWidth = ref(100 / (this.getParams.numberOfFrets + 4));
+            let fretStyle = 'width:' + fretWidth.value.toFixed(2) + '%; margin:2px;';
+            this.fretStyle = fretStyle;
             this.loading = false;
           }
         } catch (e) {
-          errorMessage=e.message;
+          this.errorMessage=e.message;
         } 
 
       },
@@ -144,13 +166,24 @@
           <v-btn size="large" @click="viewFretboard">View</v-btn>
         </v-col>
       </v-row>
-      <!--<v-row>
-        <v-col cols="12">-->
-          <!-- Render the fretboard here -->
-          <!-- Example: -->
-          <!--<pre>{{ fretboard }}</pre>
-        </v-col>
-      </v-row>-->
+      <v-row>
+        <div v-for="n in fretBoard.numberOfFrets" :style="fretStyle" :key="n">{{ n-1 }}</div>
+      </v-row>
+      <v-row v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings">
+        <div v-for="(fret, fretIx) in guitarStr.frets" :style="fretStyle">
+          <v-btn :class="fret.cssClass" variant="tonal" style="width:100%">
+            {{fret.fretNote.noteName}}
+          </v-btn>
+        </div>
+        <!--<div :style="fretStyle">
+          <v-select v-model="guitarStr.stringRootNote"
+                class="small-select"
+                :items="fretBoard.allNotes"
+                item-title="noteName"
+                item-value="id"
+                variant="outlined"></v-select>
+        </div>-->
+      </v-row>
     </v-container>
   </div>
 </template>
