@@ -1,0 +1,38 @@
+# Node.js with Vue
+# Build a Node.js project that uses Vue.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+
+trigger:
+- master
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  projectPath: 'goodfoottheory.client'
+  buildOutput: 'dist'
+
+stages:
+- stage: Build
+  displayName: 'Build Vue Application'
+  jobs:
+  - job: BuildVue
+    displayName: 'Build Vue App'
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: '20.x' # Specify your desired Node.js version
+      displayName: 'Install Node.js'
+
+    - script: |
+        npm install
+        npm run build
+      displayName: 'Install dependencies and build Vue app'
+      workingDirectory: '$(projectPath)' # Use if your Vue project is in a subfolder
+
+    - task: PublishBuildArtifacts@1
+      inputs:
+        pathToPublish: '$(projectPath)/$(buildOutput)'
+        artifactName: 'dist'
+      displayName: 'Publish Build Artifacts'
