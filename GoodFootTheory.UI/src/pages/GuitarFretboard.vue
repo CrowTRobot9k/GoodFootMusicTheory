@@ -2,10 +2,10 @@
 <style scoped>
   @import url('https://fonts.googleapis.com/css?family=Lato:100,300,400');
 
-  :root {
+  .guitar-fretboard {
     --fretboard-height: 300;
     --number-of-strings: 6;
-    --string-height: 10;
+    --string-height: 5;
     --half-string-height: calc(var(--string-height) / 2);
     --string-top-position: calc(var(--fretboard-height) / var(--number-of-strings) / 2 - var(--half-string-height));
     --double-fretmark-position-1: calc(var(--fretboard-height) * 0.25);
@@ -195,14 +195,17 @@
         numFretsOptions: [12, 24],
         errorMessage: errorMessage,
         fretStyle: fretStyle,
-        //singleFretMarkPositions: singleFretMarkPositions,
-        //doubleFretMarkPositions: doubleFretMarkPositions
+        singleFretMarkPositions: singleFretMarkPositions,
+        doubleFretMarkPositions: doubleFretMarkPositions
         //:class="['note-fret', { 'single-fretmark': hasSingleFretmark(fretIx), 'double-fretmark': hasDoubleFretmark(fretIx) }]"
       };
     },
     async created() {
       // fetch the data when the view is created and the data is
       // already being observed
+      document.documentElement.style.setProperty('--number-of-strings', this.getParams.numberOfStrings);
+
+
       await this.getGuitarFretboard();
     },
     watch: {
@@ -247,13 +250,17 @@
         } 
 
       },
-      hasSingleFretmark(ix)
+      hasSingleFretmark(strIx,fretIx)
       {
-        return true;
+        let middleStrIx = this.getParams.numberOfStrings % 2 == 0 ? (this.getParams.numberOfStrings) / 2 : (this.getParams.numberOfStrings-1) /2; 
+        let isMiddleStr = middleStrIx == strIx;
+
+        return (isMiddleStr  && this.singleFretMarkPositions.indexOf(fretIx) > -1)
       },
-      hasDoubleFretmark(ix)
+      hasDoubleFretmark(strIx,fretIx)
       {
-        return true;
+        let isFirstorlast = strIx == 1 || strIx == this.getParams.numberOfStrings - 2;
+        return (isFirstorlast && this.doubleFretMarkPositions.indexOf(fretIx) > -1);
       }
     },
   })
@@ -261,81 +268,85 @@
 </script>
 
 <template>
-  <div v-if="loading" class="text-center">
-    <v-container class="">
-      <v-row>
-        <v-col cols="12">
-          <v-col align-self="center">
-            <v-progress-circular color="primary"
-                                 indeterminate>
-            </v-progress-circular>
+  <div class="guitar-fretboard">
+    <div v-if="loading" class="text-center">
+      <v-container class="">
+        <v-row>
+          <v-col cols="12">
+            <v-col align-self="center">
+              <v-progress-circular color="primary"
+                                   indeterminate>
+              </v-progress-circular>
+            </v-col>
           </v-col>
-        </v-col>
-      </v-row>
-    </v-container>
-  </div>
-  <div v-else>
-    <v-container class="">
-      <v-row>
-        <v-col cols="2">
-          <v-select label="Select Key"
-                    v-model="getParams.currentNoteName"
-                    :items="fretBoard.allNotes"
-                    item-title="noteName"
-                    item-value="id"
-                    variant="underlined"></v-select>
-        </v-col>
-        <v-col cols="2">
-          <v-select label="Select Scale"
-                    v-model="getParams.currentScaleName"
-                    :items="fretBoard.allScaleNames"
-                    variant="underlined"></v-select>
-        </v-col>
-        <v-col cols="2">
-          <v-select label="Select Chord"
-                    v-model="getParams.currentChordName"
-                    :items="fretBoard.allChordNames"
-                    variant="underlined"></v-select>
-        </v-col>
-        <v-col cols="2">
-          <v-select label="Select # Of Strings"
-                    v-model="getParams.numberOfStrings"
-                    :items="numStringsOptions"
-                    variant="underlined"></v-select>
-        </v-col>
-        <v-col cols="2">
-          <v-select label="Select # Of Frets"
-                    v-model="getParams.numberOfFrets"
-                    :items="numFretsOptions"
-                    variant="underlined"></v-select>
-        </v-col>
-        <v-col cols="2">
-          <v-btn size="large" @click="viewFretboard">View</v-btn>
-        </v-col>
-      </v-row>
-      <v-row>
-        <div v-for="n in fretBoard.numberOfFrets" :style="fretStyle" :key="n">{{ n-1 }}</div>
-      </v-row>
-      <v-row v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings">
-        <div v-for="(fret, fretIx) in guitarStr.frets" :style="fretStyle">
-          <v-btn :class="fret.cssClass" variant="tonal" style="width:100%">
-            {{fret.fretNote.noteName}}
-          </v-btn>
-        </div>
-        <!--<div :style="fretStyle">
-        <v-select v-model="guitarStr.stringRootNote"
-              class="small-select"
-              :items="fretBoard.allNotes"
-              item-title="noteName"
-              item-value="id"
-              variant="outlined"></v-select>
-      </div>-->
-      </v-row>
-    </v-container>
-    <div class="fretboard">
-      <div v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings" class="string">
-        <div v-for="(fret, fretIx) in guitarStr.frets" class="note-fret" :data-note="fret.fretNote.noteName">
-        </div>
+        </v-row>
+      </v-container>
+    </div>
+    <div v-else>
+      <v-container class="">
+        <v-row>
+          <v-col cols="2">
+            <v-select label="Select Key"
+                      v-model="getParams.currentNoteName"
+                      :items="fretBoard.allNotes"
+                      item-title="noteName"
+                      item-value="id"
+                      variant="underlined"></v-select>
+          </v-col>
+          <v-col cols="2">
+            <v-select label="Select Scale"
+                      v-model="getParams.currentScaleName"
+                      :items="fretBoard.allScaleNames"
+                      variant="underlined"></v-select>
+          </v-col>
+          <v-col cols="2">
+            <v-select label="Select Chord"
+                      v-model="getParams.currentChordName"
+                      :items="fretBoard.allChordNames"
+                      variant="underlined"></v-select>
+          </v-col>
+          <v-col cols="2">
+            <v-select label="Select # Of Strings"
+                      v-model="getParams.numberOfStrings"
+                      :items="numStringsOptions"
+                      variant="underlined"></v-select>
+          </v-col>
+          <v-col cols="2">
+            <v-select label="Select # Of Frets"
+                      v-model="getParams.numberOfFrets"
+                      :items="numFretsOptions"
+                      variant="underlined"></v-select>
+          </v-col>
+          <v-col cols="2">
+            <v-btn size="large" @click="viewFretboard">View</v-btn>
+          </v-col>
+        </v-row>
+        <v-row>
+          <div v-for="n in fretBoard.numberOfFrets" :style="fretStyle" :key="n">{{ n-1 }}</div>
+        </v-row>
+        <v-row v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings">
+          <div v-for="(fret, fretIx) in guitarStr.frets" :style="fretStyle">
+            <v-btn :class="fret.cssClass" variant="tonal" style="width:100%">
+              {{fret.fretNote.noteName}}
+            </v-btn>
+          </div>
+          <!--<div :style="fretStyle">
+          <v-select v-model="guitarStr.stringRootNote"
+                class="small-select"
+                :items="fretBoard.allNotes"
+                item-title="noteName"
+                item-value="id"
+                variant="outlined"></v-select>
+        </div>-->
+        </v-row>
+      </v-container>
+      <div class="fretboard">
+        <div v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings" class="string">
+          <div v-for="(fret, fretIx) in guitarStr.frets" :class="['note-fret', { 'single-fretmark': hasSingleFretmark(strIx,fretIx)}]" :data-note="fret.fretNote.noteName">
+            <div v-if="hasDoubleFretmark(strIx,fretIx)" class="double-fretmark">
+            </div>
+          </div>
+          </div>
       </div>
     </div>
   </div>
