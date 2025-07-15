@@ -1,17 +1,150 @@
 
 <style scoped>
-  .v-text-field.v-text-field--solo .v-input__control {
-    min-height: 10px !important;
+  @import url('https://fonts.googleapis.com/css?family=Lato:100,300,400');
+
+  :root {
+    --fretboard-height: 300;
+    --number-of-strings: 6;
+    --string-height: 10;
+    --half-string-height: calc(var(--string-height) / 2);
+    --string-top-position: calc(var(--fretboard-height) / var(--number-of-strings) / 2 - var(--half-string-height));
+    --double-fretmark-position-1: calc(var(--fretboard-height) * 0.25);
+    --double-fretmark-position-2: calc(var(--fretboard-height) * 0.75);
+    --noteDotOpacity: 0;
   }
 
-  .v-label {
-    font-size: 10px !important;
+  * {
+    margin: 0;
+    padding: 0;
   }
 
-  .v-btn {
-    padding: 2px !important;
-    min-width:10px;
+  body {
+    background: #353535;
+    font-family: Lato, sans-serif;
   }
+
+  .settings {
+    display: flex;
+    color: #fff;
+    padding: 20px;
+    border-bottom: 1px solid #444;
+    background: #282828;
+  }
+
+  .accidental-selector {
+    margin-left: 20px;
+  }
+
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button {
+    opacity: 1;
+  }
+
+  label {
+    margin: 0 10px;
+  }
+
+  .fretboard {
+    display: flex;
+    flex-direction: column;
+    background: #be975b url(.././src/assets/wood-pattern.png);
+    width: 100%;
+    min-width: 1500px;
+    height: calc(var(--fretboard-height) * 1px);
+    margin-top: 50px;
+  }
+
+  .string {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    position: relative;
+  }
+
+    .string:before {
+      content: '';
+      width: 100%;
+      height: calc(var(--string-height) * 1px);
+      background: linear-gradient(#eee, #999);
+      box-shadow: 76px 3px 10px #806233;
+      z-index: 1;
+      position: absolute;
+      top: 22px;
+      top: calc(var(--string-top-position) * 1px);
+    }
+
+  .note-fret {
+    display: flex;
+    flex: 1;
+    border-right: 10px solid;
+    border-image: linear-gradient(to left, #777, #bbb, #777) 1 100%;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+    .note-fret:first-child {
+      background: #161717;
+      min-width: 76px;
+      border-right: 12px solid;
+      flex-grow: 0;
+      flex-shrink: 0;
+      border-image: linear-gradient(to left, #bbb, #fff, #bbb) 1 100%;
+    }
+
+    .note-fret:before {
+      content: attr(data-note);
+      width: 33px;
+      height: 33px;
+      border-radius: 50%;
+      line-height: 33px;
+      text-align: center;
+      background: teal;
+      z-index: 2;
+      color: #eee;
+      opacity: var(--noteDotOpacity);
+    }
+
+  .single-fretmark:after, .double-fretmark:before, .double-fretmark:after {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #806233;
+  }
+
+  .single-fretmark:after {
+    top: calc(var(--fretboard-height) / 2 * 1px);
+    transform: translate(0, -50%);
+  }
+
+  .double-fretmark:before {
+    top: calc(var(--double-fretmark-position-1) * 1px);
+    transform: translate(-140%, -50%);
+  }
+
+  .double-fretmark:after {
+    top: calc(var(--double-fretmark-position-2) * 1px);
+    transform: translate(-140%, -50%);
+  }
+
+  .note-name-section {
+    width: 100%;
+    color: #fff;
+    font-weight: 100;
+    font-size: 2.5em;
+    display: flex;
+    justify-content: center;
+  }
+
+    .note-name-section span {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+      .note-name-section span:hover {
+        color: #00baba;
+      }
 </style>
 
 <script lang="ts">
@@ -50,6 +183,10 @@
       const fretWidth = ref(100 / (getParams.numberOfFrets+4));
       let fretStyle = 'width:' + fretWidth.value.toFixed(2) + '%; margin:2px;';
 
+
+      const singleFretMarkPositions = [3, 5, 7, 9, 15, 17, 19, 21];
+      const doubleFretMarkPositions = [12, 24];
+
       return {
         loading: true,
         fretboard: fretboard,
@@ -57,7 +194,10 @@
         numStringsOptions: [4, 5, 6, 7, 8, 9, 10, 11, 12],
         numFretsOptions: [12, 24],
         errorMessage: errorMessage,
-        fretStyle: fretStyle
+        fretStyle: fretStyle,
+        //singleFretMarkPositions: singleFretMarkPositions,
+        //doubleFretMarkPositions: doubleFretMarkPositions
+        //:class="['note-fret', { 'single-fretmark': hasSingleFretmark(fretIx), 'double-fretmark': hasDoubleFretmark(fretIx) }]"
       };
     },
     async created() {
@@ -107,7 +247,14 @@
         } 
 
       },
-
+      hasSingleFretmark(ix)
+      {
+        return true;
+      },
+      hasDoubleFretmark(ix)
+      {
+        return true;
+      }
     },
   })
 
@@ -176,14 +323,20 @@
           </v-btn>
         </div>
         <!--<div :style="fretStyle">
-          <v-select v-model="guitarStr.stringRootNote"
-                class="small-select"
-                :items="fretBoard.allNotes"
-                item-title="noteName"
-                item-value="id"
-                variant="outlined"></v-select>
-        </div>-->
+        <v-select v-model="guitarStr.stringRootNote"
+              class="small-select"
+              :items="fretBoard.allNotes"
+              item-title="noteName"
+              item-value="id"
+              variant="outlined"></v-select>
+      </div>-->
       </v-row>
     </v-container>
+    <div class="fretboard">
+      <div v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings" class="string">
+        <div v-for="(fret, fretIx) in guitarStr.frets" class="note-fret" :data-note="fret.fretNote.noteName">
+        </div>
+      </div>
+    </div>
   </div>
 </template>
