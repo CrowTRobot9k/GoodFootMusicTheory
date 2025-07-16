@@ -416,3 +416,6 @@ GoodFootTheory.Domain/obj
 GoodFootTheory.Infrastructure/obj
 GoodFootTherory.SqlDb/bin
 GoodFootTheory.Domain/bin
+GoodFootTheory.Utility/obj/Debug
+GoodFootTheory.Database/bin
+GoodFootTheory.Database/obj

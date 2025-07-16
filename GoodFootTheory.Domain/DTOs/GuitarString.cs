@@ -35,7 +35,7 @@ namespace GoodFootTheory.Domain.DTOs
         {
             var rootNotes = Frets.FindAll(n => n.FretNote == startNote);
 
-            rootNotes.ForEach(i => i.CssClass = "btn btn-warning");
+            rootNotes.ForEach(i => i.CssClass = "scale-note");
 
             var beginFret = Frets.FirstOrDefault(n => n.FretNote == startNote);
             var startIndex = Frets.IndexOf(beginFret);
@@ -51,11 +51,11 @@ namespace GoodFootTheory.Domain.DTOs
                 //set octaves if hits octave.
                 if (startIndex == Frets.Count() - 1)
                 {
-                    Frets[0].CssClass = "btn btn-warning";
+                    Frets[0].CssClass = "scale-note";
                 }
 
                 //add one to what is virtually a linked list.
-                Frets[startIndex < Frets.Count() ? startIndex : startIndex % Frets.Count() + 1].CssClass = "btn btn-warning";
+                Frets[startIndex < Frets.Count() ? startIndex : startIndex % Frets.Count() + 1].CssClass = "scale-note";
 
                 //loop twice for all frets.
                 if (i == scale.ScaleNotes.Count() - 1 && loopTwice == 0)
@@ -70,7 +70,7 @@ namespace GoodFootTheory.Domain.DTOs
         {
             Frets.GetRange(startFret, Frets.Count() - startFret)
                 .FirstOrDefault(i => notesInChord.Select(n => n.Id).Contains(i.FretNote.Id))
-                .CssClass = "btn btn-danger";
+                .CssClass = "chord-note";
         }
 
         public MusicNote StringRootNote { get; set; }

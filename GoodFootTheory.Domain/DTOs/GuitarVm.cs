@@ -28,6 +28,7 @@ namespace GoodFootTheory.Domain.DTOs
         public int NumberOfFrets { get; set; }
         public List<MusicNote> Tuning { get; set; }
         public List<MusicNote> AllNotes { get; set; }
+        public List<string> AllNoteNames { get; set; } = NoteNames.AllNoteNames;
         public List<string> AllScaleNames { get; set; } = ScaleNames.AllScaleNames;
         public List<string> AllChordNames { get; set; } = ChordNames.AllChordNames;
 

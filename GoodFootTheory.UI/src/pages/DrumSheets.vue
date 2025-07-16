@@ -152,7 +152,7 @@
   import { reactive } from 'vue';
 
   interface GetGuitarFretboardModel {
-    currentNoteName: string;
+    currentKeyName: string;
     currentChordName: string;
     currentScaleName: string;
     openStringNoteNames: [];
@@ -164,7 +164,7 @@
     data()
     {
       const getParams: GetGuitarFretboardModel = reactive({
-        currentNoteName: 'E',
+        currentKeyName: 'E',
         currentChordName: 'Major',
         currentScaleName: 'Major',
         openStringNoteNames: [],

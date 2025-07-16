@@ -22,7 +22,7 @@ namespace GoodFootTheory.Infrastructure.Services
         {
             if (!getRequest.OpenStringNoteNames.Any())
             { 
-                getRequest.OpenStringNoteNames = new List<string> { NoteNames.E, NoteNames.A, NoteNames.D, NoteNames.G, NoteNames.B, NoteNames.E };
+                getRequest.OpenStringNoteNames = new List<string> { NoteNames.E, NoteNames.B, NoteNames.G, NoteNames.D, NoteNames.A, NoteNames.E };
             }
 
             var tasks = new List<Task>();
@@ -30,8 +30,8 @@ namespace GoodFootTheory.Infrastructure.Services
             var scale = await _dbContext.MusicScales.FirstOrDefaultAsync(s => s.ScaleName == getRequest.CurrentScaleName);
             var chord = await _dbContext.Chords.FirstOrDefaultAsync(i => i.ChordName == getRequest.CurrentChordName);
 
-            var rootNote = allNotes.FirstOrDefault(n => n.NoteName == getRequest.CurrentNoteName);
-
+            var rootNote = allNotes.FirstOrDefault(n => n.NoteName == getRequest.CurrentKeyName);
+            var currentNote = allNotes.FirstOrDefault(n => n.NoteName == getRequest.CurrentNote);
             var tuning =await GetTuning(getRequest.OpenStringNoteNames, getRequest.NumberOfStrings);
 
             var model = new GuitarVm(allNotes.FindAll(i => getRequest.OpenStringNoteNames.Contains(i.NoteName)),
@@ -42,7 +42,17 @@ namespace GoodFootTheory.Infrastructure.Services
             model.NumberOfFrets = model.NumberOfFrets + 1;
             model.Guitar = new Guitar(allNotes, model.Tuning, model.NumberOfFrets);
             model.Guitar.ShowScale(rootNote, scale);
-            model.Guitar.ShowChord(allNotes, rootNote, chord, model.CurrentFret);
+
+            //default chord to first instance of key;
+            var defaultIndex = 0;
+            if (!string.IsNullOrEmpty(getRequest.CurrentKeyName) && model.Guitar.GuitarStrings.Any())
+            {
+                defaultIndex = model.Guitar.GuitarStrings.LastOrDefault().Frets
+                                                         .Select((value, index) => new { Value = value, Index = index })
+                                                         .FirstOrDefault(f => f.Value.FretNote.NoteName == getRequest.CurrentKeyName).Index;
+            }
+
+            model.Guitar.ShowChord(allNotes, currentNote??rootNote, chord, getRequest.CurrentFret??defaultIndex);
             return model;
         }
         public async Task<List<MusicNote>> GetNotes(List<string> notes)
