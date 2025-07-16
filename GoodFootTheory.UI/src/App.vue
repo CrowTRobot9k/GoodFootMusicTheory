@@ -1,6 +1,6 @@
 <script>
   import NavBar from '../src/components/NavBar.vue';
-
+  
   export default {
     components: {
       NavBar, // Register the component here

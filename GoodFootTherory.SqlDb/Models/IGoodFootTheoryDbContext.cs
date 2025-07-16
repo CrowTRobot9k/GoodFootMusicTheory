@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GoodFootTherory.SqlDb.Models
+namespace GoodFootTheory.SqlDb.Models
 {
     public interface IGoodFootTheoryDbContext
     {

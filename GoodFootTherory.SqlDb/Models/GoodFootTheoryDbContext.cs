@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using GoodFootTheory.Domain.Models;
-namespace GoodFootTherory.SqlDb.Models;
+namespace GoodFootTheory.SqlDb.Models;
 
 public partial class GoodFootTheoryDbContext : DbContext, IGoodFootTheoryDbContext
 {

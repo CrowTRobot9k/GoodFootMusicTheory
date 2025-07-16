@@ -1,5 +1,404 @@
-<script setup lang="ts"></script>
+
+<style scoped>
+  @import url('https://fonts.googleapis.com/css?family=Lato:100,300,400');
+
+  .guitar-fretboard {
+    --fretboard-height: 300;
+    --number-of-strings: 6;
+    --string-height: 5;
+    --half-string-height: calc(var(--string-height) / 2);
+    --string-top-position: calc(var(--fretboard-height) / var(--number-of-strings) / 2 - var(--half-string-height));
+    --double-fretmark-position-1: calc(var(--fretboard-height) * 0.25);
+    --double-fretmark-position-2: calc(var(--fretboard-height) * 0.75);
+    --noteDotOpacity: 1;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #353535;
+    font-family: Lato, sans-serif;
+  } 
+
+  .settings {
+    display: flex;
+    color: #fff;
+    padding: 20px;
+    border-bottom: 1px solid #444;
+    background: #282828;
+  }
+
+  .accidental-selector {
+    margin-left: 20px;
+  }
+
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button {
+    opacity: 1;
+  }
+
+  label {
+    margin: 0 10px;
+  }
+
+  .fretboard {
+    display: flex;
+    flex-direction: column;
+    background: #be975b url(.././src/assets/wood-pattern.png);
+    width: 100%;
+    min-width: 1500px;
+    height: calc(var(--fretboard-height) * 1px);
+  }
+
+  .string {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    position: relative;
+  }
+
+    .string:before {
+      content: '';
+      width: 100%;
+      height: calc(var(--string-height) * 1px);
+      background: linear-gradient(#625d5d, #aaaaaa);
+      box-shadow: 76px 3px 10px #ba765e;
+      z-index: 1;
+      position: absolute;
+      top: 22px;
+      top: calc(var(--string-top-position) * 1px);
+    }
+
+  .fret-numbers {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    min-width: 1500px;
+    height: 30px;
+  }
+  .fret-number {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .fret-number:first-child {
+    display: flex;
+    min-width: 76px;
+    flex-grow: 0;
+    flex-shrink: 0;
+  }
+
+  .note-fret {
+    display: flex;
+    flex: 1;
+    border-right: 10px solid;
+    border-image: linear-gradient(to left, #777, #bbb, #777) 1 100%;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+    .note-fret:first-child {
+      display: flex;
+      flex: 1;
+      background: #161717;
+      min-width: 76px;
+      border-right: 12px solid;
+      flex-grow: 0;
+      flex-shrink: 0;
+      border-image: linear-gradient(to left, #bbb, #fff, #bbb) 1 100%;
+    }
+
+    .note-fret:before {
+      content: attr(data-note);
+      width: 33px;
+      height: 33px;
+      border-radius: 50%;
+      line-height: 33px;
+      text-align: center;
+      /*background: #0066ff;*/
+      z-index: 2;
+      color: #ffffff;
+      opacity: var(--noteDotOpacity);
+    }
+
+  .chord-note:before {
+
+    background: red;
+
+  }
+
+  .scale-note:before {
+    background: #0066ff;
+  }
+
+  .active-note:before {
+      background:green;
+  }
+
+  .single-fretmark:after, .double-fretmark:before, .double-fretmark:after {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #806233;
+  }
+
+  .single-fretmark:after {
+    top: calc(var(--fretboard-height) / 2 * 1px);
+    transform: translate(0, -50%);
+  }
+
+  .double-fretmark:before {
+    top: calc(var(--double-fretmark-position-1) * 1px);
+    transform: translate(-140%, -50%);
+  }
+
+  .double-fretmark:after {
+    top: calc(var(--double-fretmark-position-2) * 1px);
+    transform: translate(-140%, -50%);
+  }
+
+  .note-name-section {
+    width: 100%;
+    color: #fff;
+    font-weight: 100;
+    font-size: 2.5em;
+    display: flex;
+    justify-content: center;
+  }
+
+    .note-name-section span {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+      .note-name-section span:hover {
+        color: #00baba;
+      }
+</style>
+
+<script lang="ts">
+  import { defineComponent } from 'vue';
+  import { ref } from 'vue';
+  import { reactive } from 'vue';
+
+  type Fretboard = {}[];
+
+  interface GetGuitarFretboardModel {
+    currentKeyName: string;
+    currentChordName: string;
+    currentScaleName: string;
+    openStringNoteNames: [];
+    numberOfStrings: number;
+    numberOfFrets: number;
+    currentString?: number;
+    currentNote?: string;
+    currentFret?: number;
+  }
+
+  export default defineComponent({
+    data()
+    {
+      const fretboard = {};
+
+      const errorMessage = ref(null);
+
+      // Create a reactive object
+      const getParams: GetGuitarFretboardModel = reactive({
+        currentKeyName: 'E',
+        currentChordName: 'Major',
+        currentScaleName: 'Major',
+        openStringNoteNames: [],
+        numberOfStrings: 6,
+        numberOfFrets: 12,
+        currentString: null,
+        currentNote: null,
+        currentFret: null
+      });
+
+      const fretWidth = ref(100 / (getParams.numberOfFrets+4));
+      let fretStyle = 'width:' + fretWidth.value.toFixed(2) + '%; margin:2px;';
+
+
+      const singleFretMarkPositions = [3, 5, 7, 9, 15, 17, 19, 21];
+      const doubleFretMarkPositions = [12, 24];
+
+      return {
+        loading: true,
+        fretboard: fretboard,
+        getParams: getParams,
+        numStringsOptions: [4, 5, 6, 7, 8, 9, 10, 11, 12],
+        numFretsOptions: [12, 24],
+        errorMessage: errorMessage,
+        fretStyle: fretStyle,
+        singleFretMarkPositions: singleFretMarkPositions,
+        doubleFretMarkPositions: doubleFretMarkPositions,
+        //:class="['note-fret', { 'single-fretmark': hasSingleFretmark(fretIx), 'double-fretmark': hasDoubleFretmark(fretIx) }]"
+      };
+    },
+    async created() {
+      // fetch the data when the view is created and the data is
+      // already being observed
+
+
+      await this.getGuitarFretboard();
+    },
+    watch: {
+      // call again the method if the route changes
+      '$route': 'getGuitarFretboard'
+    },
+    methods: {
+      async getGuitarFretboard() {
+        this.loading = true;
+
+        var response = await fetch('/api/GuitarTheory/GetGuitarFretboard');
+        if (response.ok) {
+          this.fretBoard = await response.json();
+          this.loading = false;
+        }
+      },
+      async viewFretboard() {
+        this.loading = true;
+
+        try {
+          const response = await fetch('/api/GuitarTheory/ViewGuitarFretboard', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(this.getParams)
+          });
+
+          if (!response.ok) {
+            throw new Error(await response.json());
+          }
+
+          if (response.status == 200) {
+            this.fretBoard = await response.json();
+            let fretWidth = ref(100 / (this.getParams.numberOfFrets + 4));
+            let fretStyle = 'width:' + fretWidth.value.toFixed(2) + '%; margin:2px;';
+            this.fretStyle = fretStyle;
+            this.loading = false;
+          }
+        } catch (e) {
+          this.errorMessage=e.message;
+        } 
+
+      },
+      hasSingleFretmark(strIx,fretIx)
+      {
+        return (strIx==0  && this.singleFretMarkPositions.indexOf(fretIx) > -1)
+      },
+      hasDoubleFretmark(strIx,fretIx)
+      {
+        return (strIx==0 && this.doubleFretMarkPositions.indexOf(fretIx) > -1);
+      },
+      handleClickFret(event, strIx, fretIx, noteName) {
+
+        const elements = document.querySelectorAll('.active-note');
+        // 'elements' is a NodeList, which can be iterated using forEach or a for loop
+        elements.forEach(element => {
+          element.classList.remove('active-note');
+        });
+        event.target.classList.add('active-note');
+        this.getParams.currentString = strIx;
+        this.getParams.currentNote = noteName;
+        this.getParams.currentFret = fretIx;
+      }
+    },
+  })
+
+</script>
 
 <template>
-  <div>Guitar Fretboard</div>
+  <div class="guitar-fretboard">
+    <div v-if="loading" class="text-center">
+      <v-container class="">
+        <v-row>
+          <v-col cols="12">
+            <v-col align-self="center">
+              <v-progress-circular color="primary"
+                                   indeterminate>
+              </v-progress-circular>
+            </v-col>
+          </v-col>
+        </v-row>
+      </v-container>
+    </div>
+    <div v-else>
+      <v-container class="">
+        <v-row>
+          <v-col cols="2">
+            <v-select label="Select Key"
+                      v-model="getParams.currentKeyName"
+                      :items="fretBoard.allNoteNames"
+                      variant="underlined"></v-select>
+          </v-col>
+          <v-col cols="2">
+            <v-select label="Select Scale"
+                      v-model="getParams.currentScaleName"
+                      :items="fretBoard.allScaleNames"
+                      variant="underlined"></v-select>
+          </v-col>
+          <v-col cols="2">
+            <v-select label="Select Chord"
+                      v-model="getParams.currentChordName"
+                      :items="fretBoard.allChordNames"
+                      variant="underlined"></v-select>
+          </v-col>
+          <v-col cols="2">
+            <v-select label="Select # Of Strings"
+                      v-model="getParams.numberOfStrings"
+                      :items="numStringsOptions"
+                      variant="underlined"></v-select>
+          </v-col>
+          <v-col cols="2">
+            <v-select label="Select # Of Frets"
+                      v-model="getParams.numberOfFrets"
+                      :items="numFretsOptions"
+                      variant="underlined"></v-select>
+          </v-col>
+          <v-col cols="2">
+            <v-btn size="large" @click="viewFretboard">View</v-btn>
+          </v-col>
+        </v-row>
+        <!--<v-row v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings">
+          <div v-for="(fret, fretIx) in guitarStr.frets" :style="fretStyle">
+            <v-btn :class="fret.cssClass" variant="tonal" style="width:100%">
+              {{fret.fretNote.noteName}}
+            </v-btn>
+          </div>-->
+          <!--<div :style="fretStyle">
+          <v-select v-model="guitarStr.stringRootNote"
+                class="small-select"
+                :items="fretBoard.allNotes"
+                item-title="noteName"
+                item-value="id"
+                variant="outlined"></v-select>
+        </div>-->
+        <!--</v-row>-->
+      </v-container>
+      <div class="fret-numbers">
+        <div v-for="n in fretBoard.numberOfFrets" class="fret-number">{{ n-1 }}</div>
+      </div>
+      <div class="fretboard">
+        <div v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings" class="string">
+          <div v-for="(fret, fretIx) in guitarStr.frets"
+               :class="['note-fret', { 'single-fretmark': hasSingleFretmark(strIx,fretIx)}, fret.cssClass]"
+               :data-note="fret.fretNote.noteName"
+               @click="handleClickFret($event,strIx,fretIx,fret.fretNote.noteName)"
+            >
+            <div v-if="hasDoubleFretmark(strIx,fretIx)" class="double-fretmark">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>

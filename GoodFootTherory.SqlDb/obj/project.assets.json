@@ -4713,9 +4713,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTherory.SqlDb.csproj",
-      "projectName": "GoodFootTherory.SqlDb",
-      "projectPath": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTherory.SqlDb.csproj",
+      "projectUniqueName": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTheory.SqlDb.csproj",
+      "projectName": "GoodFootTheory.SqlDb",
+      "projectPath": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\GoodFootTheory.SqlDb.csproj",
       "packagesPath": "C:\\Users\\peter\\.nuget\\packages\\",
       "outputPath": "C:\\Repositories\\GoodFootTheory\\GoodFootTherory.SqlDb\\obj\\",
       "projectStyle": "PackageReference",
