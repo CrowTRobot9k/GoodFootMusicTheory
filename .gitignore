@@ -405,3 +405,7 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+GoodFootTheory.Domain/obj
+GoodFootTheory.Infrastructure/obj
+GoodFootTheory.Server/obj
+GoodFootTherory.SqlDb/obj
