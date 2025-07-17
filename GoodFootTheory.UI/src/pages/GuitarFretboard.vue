@@ -1,5 +1,5 @@
 
-<style scoped>
+<style >
   @import url('https://fonts.googleapis.com/css?family=Lato:100,300,400');
 
   .guitar-fretboard {
@@ -44,13 +44,15 @@
   }
 
   .fretboard {
-    display: flex;
+/*    flex:1;
+*/    display: flex;
     flex-direction: column;
     background: #be975b url(.././src/assets/wood-pattern.png);
-    width: 100%;
-    min-width: 1500px;
+/*    width: 100%;
+*/    min-width: 1500px;
     height: calc(var(--fretboard-height) * 1px);
   }
+
 
   .string {
     width: 100%;
@@ -71,10 +73,18 @@
       top: calc(var(--string-top-position) * 1px);
     }
 
+  .fnum-container {
+    display: flex; /* Enables flexbox */
+    width: 100%; /* Optional: Ensures container takes full width */
+  }
+
+  .fnum-spacer {
+    width: 7%;
+  }
   .fret-numbers {
     display: flex;
     justify-content: space-around;
-    width: 100%;
+    width: 93%;
     min-width: 1500px;
     height: 30px;
   }
@@ -181,6 +191,38 @@
       .note-name-section span:hover {
         color: #00baba;
       }
+ 
+
+  .g-container {
+    display: flex; /* Enables flexbox */
+    width: 100%; /* Optional: Ensures container takes full width */
+  }
+
+  .guitar-neck {
+    width: 93%; 
+  }
+
+  .tuners {
+    width: 7%;
+    height: calc(var(--fretboard-height) * 1px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tuner {
+    width: 100%;
+    height: 100%;
+   /* font-size: 10px;*/
+    
+  }
+
+/*  .small-select {
+    min-height: 10px;
+  }*/
+
+  .tuners .v-input__control {
+    height: 0px;
+  }
 </style>
 
 <script lang="ts">
@@ -214,7 +256,7 @@
         currentKeyName: 'E',
         currentChordName: 'Major',
         currentScaleName: 'Major',
-        openStringNoteNames: [],
+        openStringNoteNames: ['E', 'B', 'G', 'D', 'A', 'E'],
         numberOfStrings: 6,
         numberOfFrets: 12,
         currentString: null,
@@ -222,12 +264,14 @@
         currentFret: null
       });
 
+
       const fretWidth = ref(100 / (getParams.numberOfFrets+4));
       let fretStyle = 'width:' + fretWidth.value.toFixed(2) + '%; margin:2px;';
 
 
       const singleFretMarkPositions = [3, 5, 7, 9, 15, 17, 19, 21];
       const doubleFretMarkPositions = [12, 24];
+      //const tuning = ['E', 'B', 'G', 'D', 'A', 'E'];
 
       return {
         loading: true,
@@ -239,7 +283,6 @@
         fretStyle: fretStyle,
         singleFretMarkPositions: singleFretMarkPositions,
         doubleFretMarkPositions: doubleFretMarkPositions,
-        //:class="['note-fret', { 'single-fretmark': hasSingleFretmark(fretIx), 'double-fretmark': hasDoubleFretmark(fretIx) }]"
       };
     },
     async created() {
@@ -284,6 +327,7 @@
             let fretWidth = ref(100 / (this.getParams.numberOfFrets + 4));
             let fretStyle = 'width:' + fretWidth.value.toFixed(2) + '%; margin:2px;';
             this.fretStyle = fretStyle;
+            this.getParams.openStringNoteNames = this.fretBoard.guitar.guitarStrings.map(str => str.stringRootNote.noteName);
             this.loading = false;
           }
         } catch (e) {
@@ -368,33 +412,36 @@
             <v-btn size="large" @click="viewFretboard">View</v-btn>
           </v-col>
         </v-row>
-        <!--<v-row v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings">
-          <div v-for="(fret, fretIx) in guitarStr.frets" :style="fretStyle">
-            <v-btn :class="fret.cssClass" variant="tonal" style="width:100%">
-              {{fret.fretNote.noteName}}
-            </v-btn>
-          </div>-->
-          <!--<div :style="fretStyle">
-          <v-select v-model="guitarStr.stringRootNote"
-                class="small-select"
-                :items="fretBoard.allNotes"
-                item-title="noteName"
-                item-value="id"
-                variant="outlined"></v-select>
-        </div>-->
-        <!--</v-row>-->
       </v-container>
-      <div class="fret-numbers">
-        <div v-for="n in fretBoard.numberOfFrets" class="fret-number">{{ n-1 }}</div>
+      <div class="fnum-container">
+        <div class="fnum-spacer">
+          <v-label>
+            Tuning
+          </v-label>
+        </div>
+        <div class="fret-numbers">
+          <div v-for="n in fretBoard.numberOfFrets" class="fret-number">{{ n-1 }}</div>
+        </div>
       </div>
-      <div class="fretboard">
-        <div v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings" class="string">
-          <div v-for="(fret, fretIx) in guitarStr.frets"
-               :class="['note-fret', { 'single-fretmark': hasSingleFretmark(strIx,fretIx)}, fret.cssClass]"
-               :data-note="fret.fretNote.noteName"
-               @click="handleClickFret($event,strIx,fretIx,fret.fretNote.noteName)"
-            >
-            <div v-if="hasDoubleFretmark(strIx,fretIx)" class="double-fretmark">
+      <div class="g-container">
+        <div class="tuners">
+          <div v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings" class="tuner">
+            <v-select v-model="getParams.openStringNoteNames[strIx]"
+                      class="small-select"
+                      :items="fretBoard.allNoteNames">
+            </v-select>
+          </div>
+        </div>
+        <div class="guitar-neck">
+          <div class="fretboard">
+            <div v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings" class="string">
+              <div v-for="(fret, fretIx) in guitarStr.frets"
+                   :class="['note-fret', { 'single-fretmark': hasSingleFretmark(strIx,fretIx)}, fret.cssClass]"
+                   :data-note="fret.fretNote.noteName"
+                   @click="handleClickFret($event,strIx,fretIx,fret.fretNote.noteName)">
+                <div v-if="hasDoubleFretmark(strIx,fretIx)" class="double-fretmark">
+                </div>
+              </div>
             </div>
           </div>
         </div>
