@@ -409,3 +409,5 @@ GoodFootTheory.Domain/obj
 GoodFootTheory.Infrastructure/obj
 GoodFootTheory.Server/obj
 GoodFootTherory.SqlDb/obj
+GoodFootTheory.Database/GoodFootTheory.Database.dbmdl
+GoodFootTheory.Database/GoodFootTheory.Database.jfm
