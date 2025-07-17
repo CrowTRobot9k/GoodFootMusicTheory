@@ -1,4 +1,5 @@
-﻿using GoodFootTheory.Domain.Models;
+﻿using GoodFootTheory.Domain.DTOs;
+using GoodFootTheory.Domain.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,8 @@ namespace GoodFootTheory.Infrastructure.Services
 {
     public interface IMusicTheoryService
     {
-        Task<List<MusicNote>> GetTuning(List<string> notes);
-        Task<IEnumerable<MusicNote>> GetTuning(List<string> notes, int numberStrings);
+        Task<GuitarVm> GetGuitarVm(GetGuitarFretBoardModel getRequest);
+        Task<List<MusicNote>> GetNotes(List<string> notes);
+        Task<List<MusicNote>> GetTuning(List<string> notes, int numberStrings);
     }
 }
