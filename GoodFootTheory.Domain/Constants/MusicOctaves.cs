@@ -6,22 +6,18 @@ using System.Threading.Tasks;
 
 namespace GoodFootTheory.Domain.Constants
 {
-    public static class MusicOctaves
+    public enum MusicOctaves:int
     {
-        public static string Octave0 = "0";
-        public static string Octave1 = "1";
-        public static string Octave2 = "2";
-        public static string Octave3 = "3";
-        public static string Octave4 = "4";
-        public static string Octave5 = "5";
-        public static string Octave6 = "6";
-        public static string Octave7 = "7";
-        public static string Octave8 = "8";
-        public static string Octave9 = "9";
-        public static string Octave10 = "10";
-        public static List<string> AllOctaves = new List<string>
-        {
-            Octave0, Octave1, Octave2, Octave3, Octave4, Octave5, Octave6, Octave7, Octave8, Octave9, Octave10
-        };
+        Octave0 = 0,
+        Octave1 = 1,
+        Octave2 = 2,
+        Octave3 = 3,
+        Octave4 = 4,
+        Octave5 = 5,
+        Octave6 = 6,
+        Octave7 = 7,
+        Octave8 = 8,
+        Octave9 = 9,
+        Octave10 = 10
     }
 }

@@ -264,6 +264,7 @@
         currentFret: null
       });
 
+      const musicOctaves= ref( ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
 
       const fretWidth = ref(100 / (getParams.numberOfFrets+4));
       let fretStyle = 'width:' + fretWidth.value.toFixed(2) + '%; margin:2px;';
