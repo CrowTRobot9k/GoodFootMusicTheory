@@ -229,6 +229,9 @@
   import { defineComponent } from 'vue';
   import { ref } from 'vue';
   import { reactive } from 'vue';
+  import * as Tone from "tone";
+  import { SampleLibrary } from '../util/tonejs/SampleLibrary.js'
+
 
   type Fretboard = {}[];
 
@@ -274,6 +277,28 @@
       const doubleFretMarkPositions = [12, 24];
       //const tuning = ['E', 'B', 'G', 'D', 'A', 'E'];
 
+      var current = null;
+
+      const sampleInstruments = ['bass-electric', 'guitar-acoustic', 'guitar-electric', 'guitar-nylon'];
+
+      //todo:https://tonejs.github.io/
+      //const sampleLibraries = SampleLibrary.load({
+      //  instruments: sampleInstruments,
+      //  baseUrl: "../assets/instrument-samples/"
+      //})
+
+      //let samples = {};
+      //samples.forEach(s =>
+      //{
+      //  let toneSampler = new Tone.Sampler(
+      //     s.newT, {
+      //    baseUrl: s.tbaseUrl,
+      //    onload: s.onload,
+      //    release: .5
+      //  });
+      //  samples[s.instrument] = toneSampler;
+      //});
+
       return {
         loading: true,
         fretboard: fretboard,
@@ -284,12 +309,11 @@
         fretStyle: fretStyle,
         singleFretMarkPositions: singleFretMarkPositions,
         doubleFretMarkPositions: doubleFretMarkPositions,
+        //samples: samples,
+        //sampleInstruments: sampleInstruments
       };
     },
     async created() {
-      // fetch the data when the view is created and the data is
-      // already being observed
-
 
       await this.getGuitarFretboard();
     },
@@ -355,6 +379,23 @@
         this.getParams.currentString = strIx;
         this.getParams.currentNote = noteName;
         this.getParams.currentFret = fretIx;
+
+        //create a synth and connect it to the main output (your speakers)
+        const synth = new Tone.Synth().toDestination();
+
+        if (noteName.indexOf("/") > -0)
+        {
+          noteName = noteName.split("/")[0];
+        }
+       // this.samples[this.sampleInstruments[1]].triggerAttackRelease(["Eb4", "G4", "Bb4"], 4);
+
+        //Tone.loaded().then(() => {
+        //  this.samples[this.sampleInstruments[1]].triggerAttackRelease(["Eb4", "G4", "Bb4"], 4);
+        //});
+        //this.samples[this.sampleInstruments[1]].triggerAttackRelease(`${noteName}4`, "8n");
+        //play a middle 'C' for the duration of an 8th note
+        synth.triggerAttackRelease(`${noteName}4`, "8n");
+
       }
     },
   })

@@ -13,6 +13,7 @@
     <PackageJsonScriptsLint Condition="$(PackageJsonScriptsLint) == ''">eslint . --fix</PackageJsonScriptsLint>
     <PackageJsonDependenciesFortawesomeFontawesomeSvgCore Condition="$(PackageJsonDependenciesFortawesomeFontawesomeSvgCore) == ''">^6.7.2</PackageJsonDependenciesFortawesomeFontawesomeSvgCore>
     <PackageJsonDependenciesMdiJs Condition="$(PackageJsonDependenciesMdiJs) == ''">^7.4.47</PackageJsonDependenciesMdiJs>
+    <PackageJsonDependenciesTone Condition="$(PackageJsonDependenciesTone) == ''">^15.1.22</PackageJsonDependenciesTone>
     <PackageJsonDependenciesVue Condition="$(PackageJsonDependenciesVue) == ''">^3.5.17</PackageJsonDependenciesVue>
     <PackageJsonDependenciesVueRouter Condition="$(PackageJsonDependenciesVueRouter) == ''">^4.5.1</PackageJsonDependenciesVueRouter>
     <PackageJsonDependenciesVuetify Condition="$(PackageJsonDependenciesVuetify) == ''">^3.9.0</PackageJsonDependenciesVuetify>
