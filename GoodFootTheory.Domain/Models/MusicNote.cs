@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GoodFootTheory.Domain.Constants;
+using System;
 using System.Collections.Generic;
 
 namespace GoodFootTheory.Domain.Models;
