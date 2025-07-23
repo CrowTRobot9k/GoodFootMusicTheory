@@ -1,22 +1,23 @@
-﻿ create table #notes
+﻿--delete from MusicNote
+ create table #notes
  (
-
+	Id int,
 	NoteName Nvarchar(50)
 )
 
 insert into #notes values
-	('A'),
-	('A#/Bb'),
-	('B'),
-	('C'),
-	('C#/Db'),
-	('D'),
-	('D#/Eb'),
-	('E'),
-	('F'),
-	('F#/Gb'),
-	('G'),
-	('G#/Ab')
+	(1,'C'),
+	(2,'C#/Db'),
+	(3,'D'),
+	(4,'D#/Eb'),
+	(5,'E'),
+	(6,'F'),
+	(7,'F#/Gb'),
+	(8,'G'),
+	(9,'G#/Ab'),
+	(10,'A'),
+	(11,'A#/Bb'),
+	(12,'B')
 
 create table #octaves
 (
@@ -44,7 +45,7 @@ insert into #octaves values
 merge MusicNote as t
 using 
 (
-	select ROW_NUMBER() over (order by o.Octave, n.NoteName) Id, n.NoteName,o.Octave
+	select ROW_NUMBER() over (order by o.Octave, n.Id) Id, n.NoteName,o.Octave
 	from #notes n 
 	join #octaves o 
 	on 1=1
@@ -54,9 +55,10 @@ when not matched then
 insert (Id,NoteName,Octave)
 values (s.Id,s.NoteName,Octave);
 
-
 drop table if exists #notes
 drop table if exists #octaves
+
+--select * from MusicNote
 
 
 merge MusicKey as t

@@ -33,11 +33,11 @@ namespace GoodFootTheory.Domain.DTOs
 
         public void ShowScale(MusicNote startNote, MusicScale scale)
         {
-            var rootNotes = Frets.FindAll(n => n.FretNote == startNote);
+            var rootNotes = Frets.FindAll(n => n.FretNote.NoteName == startNote.NoteName);
 
             rootNotes.ForEach(i => i.CssClass = "scale-note");
 
-            var beginFret = Frets.FirstOrDefault(n => n.FretNote == startNote);
+            var beginFret = Frets.FirstOrDefault(n => n.FretNote.NoteName == startNote.NoteName);
             var startIndex = Frets.IndexOf(beginFret);
 
             var loopTwice = Frets.Count() <= 13 ? 1 : 0;
@@ -69,7 +69,7 @@ namespace GoodFootTheory.Domain.DTOs
         public void ShowChord(List<MusicNote> notesInChord, int startFret)
         {
             Frets.GetRange(startFret, Frets.Count() - startFret)
-                .FirstOrDefault(i => notesInChord.Select(n => n.Id).Contains(i.FretNote.Id))
+                .FirstOrDefault(i => notesInChord.Select(n => n.NoteName).Contains(i.FretNote.NoteName))
                 .CssClass = "chord-note";
         }
 
