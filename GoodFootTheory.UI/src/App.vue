@@ -11,7 +11,6 @@
 
 <template>
   <v-app>
-    <div>test</div>
       <NavBar/>
       <v-main>
         <router-view></router-view>

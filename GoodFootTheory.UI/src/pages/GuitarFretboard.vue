@@ -231,7 +231,8 @@
   import { reactive } from 'vue';
   import * as Tone from "tone";
   import { SampleLibrary } from '../util/tonejs/SampleLibrary.js'
-
+  import MusicPlayer from '../util/MusicPlayer'
+  import { InstrumentNames } from '../types/constants/InstrumentNames'
 
   type Fretboard = {}[];
 
@@ -254,7 +255,6 @@
 
       const errorMessage = ref(null);
 
-      // Create a reactive object
       const getParams: GetGuitarFretboardModel = reactive({
         currentKeyName: 'E',
         currentChordName: 'Major',
@@ -277,27 +277,7 @@
       const doubleFretMarkPositions = [12, 24];
       //const tuning = ['E', 'B', 'G', 'D', 'A', 'E'];
 
-      var current = null;
-
-      const sampleInstruments = ['bass-electric', 'guitar-acoustic', 'guitar-electric', 'guitar-nylon'];
-
-      //todo:https://tonejs.github.io/
-      //const sampleLibraries = SampleLibrary.load({
-      //  instruments: sampleInstruments,
-      //  baseUrl: "../assets/instrument-samples/"
-      //})
-
-      //let samples = {};
-      //samples.forEach(s =>
-      //{
-      //  let toneSampler = new Tone.Sampler(
-      //     s.newT, {
-      //    baseUrl: s.tbaseUrl,
-      //    onload: s.onload,
-      //    release: .5
-      //  });
-      //  samples[s.instrument] = toneSampler;
-      //});
+      const musicPlayer: MusicPlayer = reactive(new MusicPlayer(InstrumentNames.GUITAR_NYLON));
 
       return {
         loading: true,
@@ -309,8 +289,7 @@
         fretStyle: fretStyle,
         singleFretMarkPositions: singleFretMarkPositions,
         doubleFretMarkPositions: doubleFretMarkPositions,
-        //samples: samples,
-        //sampleInstruments: sampleInstruments
+        musicPlayer: musicPlayer
       };
     },
     async created() {
@@ -380,21 +359,12 @@
         this.getParams.currentNote = noteName;
         this.getParams.currentFret = fretIx;
 
-        //create a synth and connect it to the main output (your speakers)
-        const synth = new Tone.Synth().toDestination();
-
         if (noteName.indexOf("/") > -0)
         {
           noteName = noteName.split("/")[0];
         }
-       // this.samples[this.sampleInstruments[1]].triggerAttackRelease(["Eb4", "G4", "Bb4"], 4);
 
-        //Tone.loaded().then(() => {
-        //  this.samples[this.sampleInstruments[1]].triggerAttackRelease(["Eb4", "G4", "Bb4"], 4);
-        //});
-        //this.samples[this.sampleInstruments[1]].triggerAttackRelease(`${noteName}4`, "8n");
-        //play a middle 'C' for the duration of an 8th note
-        synth.triggerAttackRelease(`${noteName}4`, "8n");
+        this.musicPlayer.playNote(`${noteName}4`, "4n")
 
       }
     },
