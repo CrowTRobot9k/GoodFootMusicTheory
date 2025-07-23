@@ -229,6 +229,10 @@
   import { defineComponent } from 'vue';
   import { ref } from 'vue';
   import { reactive } from 'vue';
+  import * as Tone from "tone";
+  import { SampleLibrary } from '../util/tonejs/SampleLibrary.js'
+  import MusicPlayer from '../util/MusicPlayer'
+  import { InstrumentNames } from '../types/constants/InstrumentNames'
 
   type Fretboard = {}[];
 
@@ -251,7 +255,6 @@
 
       const errorMessage = ref(null);
 
-      // Create a reactive object
       const getParams: GetGuitarFretboardModel = reactive({
         currentKeyName: 'E',
         currentChordName: 'Major',
@@ -274,6 +277,8 @@
       const doubleFretMarkPositions = [12, 24];
       //const tuning = ['E', 'B', 'G', 'D', 'A', 'E'];
 
+      const musicPlayer: MusicPlayer = reactive(new MusicPlayer(InstrumentNames.GUITAR_NYLON));
+
       return {
         loading: true,
         fretboard: fretboard,
@@ -284,12 +289,10 @@
         fretStyle: fretStyle,
         singleFretMarkPositions: singleFretMarkPositions,
         doubleFretMarkPositions: doubleFretMarkPositions,
+        musicPlayer: musicPlayer
       };
     },
     async created() {
-      // fetch the data when the view is created and the data is
-      // already being observed
-
 
       await this.getGuitarFretboard();
     },
@@ -355,6 +358,14 @@
         this.getParams.currentString = strIx;
         this.getParams.currentNote = noteName;
         this.getParams.currentFret = fretIx;
+
+        if (noteName.indexOf("/") > -0)
+        {
+          noteName = noteName.split("/")[0];
+        }
+
+        this.musicPlayer.playNote(`${noteName}4`, "4n")
+
       }
     },
   })
