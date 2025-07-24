@@ -9,19 +9,16 @@ namespace GoodFootTheory.Domain.DTOs
         {
         }
 
-        public GuitarVm(List<MusicNote> allNotes, List<MusicNote> tuning, int numberOfFrets)
+        public GuitarVm(List<MusicNote> allNotes, List<MusicNote> tuning, int numberOfFrets, int numberOfStrings)
         {
             NumberOfFrets = numberOfFrets;
-            NumberOfStrings = tuning.Count();
             Tuning = tuning;
             AllNotes = allNotes;
-            Guitar = new Guitar(allNotes, tuning, numberOfFrets);
+            Guitar = new Guitar(allNotes, tuning, numberOfFrets,numberOfStrings);
         }
         public int NoteId { get; set; }
         public int KeyId { get; set; }
         public int ChordId { get; set; }
-        public string Display { get; set; }
-        public int NumberOfStrings { get; set; }
         public int CurrentString { get; set; }
         public string CurrentNote { get; set; }
         public int CurrentFret { get; set; }

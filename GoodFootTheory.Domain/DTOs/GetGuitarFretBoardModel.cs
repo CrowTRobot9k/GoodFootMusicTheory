@@ -14,6 +14,7 @@ namespace GoodFootTheory.Domain.DTOs
         {
         }
         public string Instrument { get; set; }
+        public bool ResetTuning { get; set; }
         public string CurrentKeyName { get; set; } = NoteNames.E;
         public int? CurrentOctave { get; set; }
         public string CurrentChordName { get; set; } = ChordNames.Major;

@@ -24,7 +24,7 @@ namespace GoodFootTheory.Server.Controllers
             {
                 var notes = await _musicTheoryService.GetNotes(new List<string>());
                 var tuning = InstrumentTunings.Guitar;
-                var model = new GuitarVm(notes, tuning, 13);
+                var model = new GuitarVm(notes, tuning, 13,6);
 
                 return new JsonResult(model);
             }
@@ -40,7 +40,7 @@ namespace GoodFootTheory.Server.Controllers
         {
             try
             {
-                var model = await _musicTheoryService.GetGuitarVmV2(getModel);
+                var model = await _musicTheoryService.GetGuitarVm(getModel);
 
                 return new JsonResult(model);
             }

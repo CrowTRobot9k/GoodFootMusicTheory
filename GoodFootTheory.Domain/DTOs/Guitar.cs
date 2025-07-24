@@ -10,8 +10,19 @@ namespace GoodFootTheory.Domain.DTOs
         }
 
         //Special Tuning
-        public Guitar(List<MusicNote> allNotes, List<MusicNote> tuning, int numberOfFrets)
+        public Guitar(List<MusicNote> allNotes, List<MusicNote> tuning, int numberOfFrets, int numberOfStrings)
         {
+            if (tuning.Count < numberOfStrings)
+            {
+                var stringsToAdd = numberOfStrings- tuning.Count ;
+                var last = tuning.Last();
+                for (var i = 1; i <= stringsToAdd; i++)
+                {
+                    var noteToAdd = allNotes.FirstOrDefault(n=>n.Id == last.Id - (5*i) );
+                    tuning.Add(noteToAdd);
+                }
+            }
+
             GuitarStrings = new List<GuitarString>();
             foreach (var openString in tuning)
             {
