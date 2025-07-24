@@ -79,12 +79,14 @@
   }
 
   .fnum-spacer {
-    width: 7%;
+    display: flex;
+    justify-content: space-around;
+    width: 10%;
   }
   .fret-numbers {
     display: flex;
     justify-content: space-around;
-    width: 93%;
+    width: 90%;
     min-width: 1500px;
     height: 30px;
   }
@@ -199,22 +201,28 @@
   }
 
   .guitar-neck {
-    width: 93%; 
+    width: 90%; 
   }
 
   .tuners {
-    width: 7%;
-    height: calc(var(--fretboard-height) * 1px);
     display: flex;
     flex-direction: column;
+    width: 10%;
+    height: calc(var(--fretboard-height) * 1px);
   }
 
   .tuner {
+    display: flex;
+    flex-direction: row;
     width: 100%;
     height: 100%;
-   /* font-size: 10px;*/
-    
+    /* font-size: 10px;*/
   }
+
+  .note-tuner {
+      width:50%;
+  }
+  
 
 /*  .small-select {
     min-height: 10px;
@@ -257,10 +265,12 @@
 
       const getParams: GetFretBoardModel = reactive({
         instrument: 'Guitar',
+        resetTuning:false,
         currentKeyName: 'E',
         currentChordName: 'Major',
         currentScaleName: 'Major',
         openStringNoteNames: ['E', 'B', 'G', 'D', 'A', 'E'],
+        openStringNotes:[],
         numberOfStrings: 6,
         numberOfFrets: 12,
         currentString: null,
@@ -269,8 +279,6 @@
       });
 
       const musicOctaves= ref( ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
-      const fretWidth = ref(100 / (getParams.numberOfFrets+4));
-      let fretStyle = 'width:' + fretWidth.value.toFixed(2) + '%; margin:2px;';
       const instruments = ['Guitar', 'Bass'];
 
       const singleFretMarkPositions = [3, 5, 7, 9, 15, 17, 19, 21];
@@ -283,14 +291,14 @@
         loading: true,
         fretboard: fretboard,
         getParams: getParams,
-        numStringsOptions: [4, 5, 6, 7, 8, 9, 10, 11, 12],
+        numStringsOptions: [6, 7, 8, 12],
         numFretsOptions: [12, 24],
         errorMessage: errorMessage,
-        fretStyle: fretStyle,
         singleFretMarkPositions: singleFretMarkPositions,
         doubleFretMarkPositions: doubleFretMarkPositions,
         musicPlayer: musicPlayer,
-        instruments:instruments
+        instruments: instruments,
+        musicOctaves: musicOctaves
       };
     },
     async created() {
@@ -309,6 +317,7 @@
         if (response.ok) {
           this.fretBoard = await response.json();
           this.loading = false;
+          this.getParams.openStringNotes = this.fretBoard.guitar.guitarStrings.map(str => str.stringRootNote);
         }
       },
       async viewFretboard() {
@@ -329,16 +338,35 @@
 
           if (response.status == 200) {
             this.fretBoard = await response.json();
-            let fretWidth = ref(100 / (this.getParams.numberOfFrets + 4));
-            let fretStyle = 'width:' + fretWidth.value.toFixed(2) + '%; margin:2px;';
-            this.fretStyle = fretStyle;
             this.getParams.openStringNoteNames = this.fretBoard.guitar.guitarStrings.map(str => str.stringRootNote.noteName);
+            this.getParams.openStringNotes = this.fretBoard.guitar.guitarStrings.map(str => str.stringRootNote);
             this.loading = false;
+            this.getParams.resetTuning=false;
           }
         } catch (e) {
           this.errorMessage=e.message;
         } 
 
+      },
+      async resetFretboard()
+      {
+        this.getParams.resetTuning = true;
+        await this.viewFretboard();
+      },
+      selectInstrument(value)
+      {
+        this.getParams.resetTuning = true;
+        switch (value)
+        {
+          case "Guitar":
+            this.getParams.numberOfStrings = 6;
+            this.numStringsOptions = [6, 7, 8, 12];
+            break;
+          case "Bass":
+            this.getParams.numberOfStrings = 4;
+            this.numStringsOptions = [4,5,6]
+            break;
+        }
       },
       hasSingleFretmark(strIx,fretIx)
       {
@@ -410,16 +438,17 @@
                       :items="fretBoard.allChordNames"
                       variant="underlined"></v-select>
           </v-col>
-          <!--<v-col cols="2">
-    <v-select label="Select # Of Strings"
-              v-model="getParams.numberOfStrings"
-              :items="numStringsOptions"
-              variant="underlined"></v-select>
-  </v-col>-->
           <v-col cols="2">
             <v-select label="Select Instrument"
                       v-model="getParams.instrument"
                       :items="instruments"
+                      @update:modelValue="selectInstrument"
+                      variant="underlined"></v-select>
+          </v-col>
+          <v-col cols="2">
+            <v-select label="Select # Of Strings"
+                      v-model="getParams.numberOfStrings"
+                      :items="numStringsOptions"
                       variant="underlined"></v-select>
           </v-col>
           <v-col cols="2">
@@ -428,15 +457,21 @@
                       :items="numFretsOptions"
                       variant="underlined"></v-select>
           </v-col>
-          <v-col cols="2">
+        </v-row>
+        <v-row>
+          <v-col cols="12" class="text-right">
             <v-btn size="large" @click="viewFretboard">View</v-btn>
+            <v-btn size="large" @click="resetFretboard">Reset</v-btn>
           </v-col>
         </v-row>
       </v-container>
       <div class="fnum-container">
         <div class="fnum-spacer">
           <v-label>
-            Tuning
+            Note
+          </v-label>
+          <v-label>
+            Octave
           </v-label>
         </div>
         <div class="fret-numbers">
@@ -445,11 +480,19 @@
       </div>
       <div class="g-container">
         <div class="tuners">
-          <div v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings" class="tuner">
-            <v-select v-model="getParams.openStringNoteNames[strIx]"
-                      class="small-select"
-                      :items="fretBoard.allNoteNames">
-            </v-select>
+            <div v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings" class="tuner">
+              <div class="note-tuner">
+                <v-select v-model="getParams.openStringNotes[strIx].noteName"
+                          class="small-select"
+                          :items="fretBoard.allNoteNames">
+                </v-select>
+              </div>
+              <div class="note-tuner">
+                <v-select v-model="getParams.openStringNotes[strIx].octave"
+                          class="small-select"
+                          :items="musicOctaves">
+                </v-select>
+              </div>
           </div>
         </div>
         <div class="guitar-neck">

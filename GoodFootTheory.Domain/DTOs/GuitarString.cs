@@ -8,7 +8,8 @@ namespace GoodFootTheory.Domain.DTOs
         public GuitarString()
         {
         }
-
+        public MusicNote StringRootNote { get; set; }
+        public List<GuitarFret> Frets { get; set; }
         public GuitarString(MusicNote startNote, List<MusicNote> allNotes, int numberOfFrets)
         {
             Frets = new List<GuitarFret>();
@@ -68,13 +69,13 @@ namespace GoodFootTheory.Domain.DTOs
 
         public void ShowChord(List<MusicNote> notesInChord, int startFret)
         {
-            Frets.GetRange(startFret, Frets.Count() - startFret)
-                .FirstOrDefault(i => notesInChord.Select(n => n.NoteName).Contains(i.FretNote.NoteName))
-                .CssClass = "chord-note";
+            var chordNote = Frets.GetRange(startFret, Frets.Count() - startFret)
+                .FirstOrDefault(i => notesInChord.Select(n => n.NoteName).Contains(i.FretNote.NoteName));
+
+            if (chordNote != null)
+            {
+                chordNote.CssClass = "chord-note";
+            }
         }
-
-        public MusicNote StringRootNote { get; set; }
-
-        public List<GuitarFret> Frets { get; set; }
     }
 }
