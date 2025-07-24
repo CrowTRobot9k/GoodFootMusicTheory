@@ -18,24 +18,27 @@ namespace GoodFootTheory.Infrastructure.Services
         {
         }
 
-        public async Task<GuitarVm> GetGuitarVm(GetGuitarFretBoardModel getRequest)
+        public async Task<GuitarVm> GetGuitarVm(GetFretBoardModel getRequest)
         {
-            if (!getRequest.OpenStringNoteNames.Any())
-            { 
-                getRequest.OpenStringNoteNames = new List<string> { NoteNames.E, NoteNames.B, NoteNames.G, NoteNames.D, NoteNames.A, NoteNames.E };
+            getRequest.OpenStringNotes = new Instrument().GetTuning(getRequest.Instrument);
+
+            if (getRequest.CurrentOctave == null)
+            {
+                getRequest.CurrentOctave = getRequest.OpenStringNotes.LastOrDefault()?.Octave;
             }
+
 
             var tasks = new List<Task>();
             var allNotes = await _dbContext.MusicNotes.ToListAsync();
             var scale = await _dbContext.MusicScales.FirstOrDefaultAsync(s => s.ScaleName == getRequest.CurrentScaleName);
             var chord = await _dbContext.Chords.FirstOrDefaultAsync(i => i.ChordName == getRequest.CurrentChordName);
 
-            var rootNote = allNotes.FirstOrDefault(n => n.NoteName == getRequest.CurrentKeyName);
+            var rootNote = allNotes.FirstOrDefault(n => n.NoteName == getRequest.CurrentKeyName && n.Octave == getRequest.CurrentOctave);
             var currentNote = allNotes.FirstOrDefault(n => n.NoteName == getRequest.CurrentNote);
-            var tuning =await GetTuning(getRequest.OpenStringNoteNames, getRequest.NumberOfStrings);
+           // var tuning = await GetTuning(getRequest.OpenStringNotes, getRequest.NumberOfStrings);
 
-            var model = new GuitarVm(allNotes.FindAll(i => getRequest.OpenStringNoteNames.Contains(i.NoteName)),
-                tuning, getRequest.NumberOfFrets);
+            var model = new GuitarVm(allNotes,
+                getRequest.OpenStringNotes, getRequest.NumberOfFrets);
 
             model.NoteId = rootNote.Id;
             //take into account open string.
@@ -49,12 +52,14 @@ namespace GoodFootTheory.Infrastructure.Services
             {
                 defaultIndex = model.Guitar.GuitarStrings.LastOrDefault().Frets
                                                          .Select((value, index) => new { Value = value, Index = index })
-                                                         .FirstOrDefault(f => f.Value.FretNote.NoteName == getRequest.CurrentKeyName).Index;
+                                                         .FirstOrDefault(f => f.Value.FretNote.NoteName == getRequest.CurrentKeyName && f.Value.FretNote.Octave == getRequest.CurrentOctave).Index;
             }
 
-            model.Guitar.ShowChord(allNotes, currentNote??rootNote, chord, getRequest.CurrentFret??defaultIndex);
+            model.Guitar.ShowChord(allNotes, currentNote ?? rootNote, chord, getRequest.CurrentFret ?? defaultIndex);
+
             return model;
         }
+
         public async Task<List<MusicNote>> GetNotes(List<string> notes)
         {
             var musicNotes = notes.Any() ? await _dbContext.MusicNotes.Where(i => notes.Contains(i.NoteName)).ToListAsync() :
@@ -76,32 +81,6 @@ namespace GoodFootTheory.Infrastructure.Services
             }
 
             return retNotes;
-        }
-
-        public async Task<List<MusicNote>> GetTuning(List<string> notes, int numberStrings)
-        {
-            var tuning = await GetNotes(notes);
-
-            if (numberStrings > notes.Count())
-            {
-                var stringsToAdd = numberStrings - notes.Count();
-                var noteIdsToAdd = new List<int>();
-                for (var i = 0; i < stringsToAdd; i++)
-                {
-                    var last = tuning.Last();
-                    noteIdsToAdd.Add((last.Id + 7) <= 12 ? last.Id + 7 : (last.Id + 7) % 12);
-                }
-
-                var notesToAdd = await _dbContext.MusicNotes.Where(i => noteIdsToAdd.Contains(i.Id)).ToListAsync();
-                tuning.AddRange(notesToAdd.OrderBy(o=>noteIdsToAdd.IndexOf(o.Id)));
-
-            }
-            else if (numberStrings < notes.Count)
-            {
-                tuning.RemoveRange(numberStrings, notes.Count() - numberStrings);
-            }
-            return tuning;
-
         }
     }
 }

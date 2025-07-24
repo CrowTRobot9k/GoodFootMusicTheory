@@ -1,24 +1,65 @@
-﻿merge MusicNote as t
+﻿--delete from MusicNote
+ create table #notes
+ (
+	Id int,
+	NoteName Nvarchar(50)
+)
+
+insert into #notes values
+	(1,'C'),
+	(2,'C#/Db'),
+	(3,'D'),
+	(4,'D#/Eb'),
+	(5,'E'),
+	(6,'F'),
+	(7,'F#/Gb'),
+	(8,'G'),
+	(9,'G#/Ab'),
+	(10,'A'),
+	(11,'A#/Bb'),
+	(12,'B')
+
+create table #octaves
+(
+	Octave INT
+)
+
+insert into #octaves values
+(0),
+(1),
+(2),
+(3),
+(4),
+(5),
+(6),
+(7),
+(8),
+(9),
+(10)
+
+--select ROW_NUMBER() over (order by o.Octave, n.NoteName) Id, n.NoteName,o.Octave
+--from #notes n 
+--join #octaves o 
+--on 1=1
+
+merge MusicNote as t
 using 
 (
-	values 
-	(1,'A'),
-	(2,'A#/Bb'),
-	(3,'B'),
-	(4,'C'),
-	(5,'C#/Db'),
-	(6,'D'),
-	(7,'D#/Eb'),
-	(8,'E'),
-	(9,'F'),
-	(10,'F#/Gb'),
-	(11,'G'),
-	(12,'G#/Ab')
-) as s (Id,NoteName)
+	select ROW_NUMBER() over (order by o.Octave, n.Id) Id, n.NoteName,o.Octave
+	from #notes n 
+	join #octaves o 
+	on 1=1
+) as s (Id,NoteName,Octave)
 on t.Id = s.Id
 when not matched then
-insert (Id,NoteName)
-values (s.Id,s.NoteName);
+insert (Id,NoteName,Octave)
+values (s.Id,s.NoteName,Octave);
+
+drop table if exists #notes
+drop table if exists #octaves
+
+--select * from MusicNote
+
 
 merge MusicKey as t
 using 

@@ -23,7 +23,7 @@ namespace GoodFootTheory.Server.Controllers
             try
             {
                 var notes = await _musicTheoryService.GetNotes(new List<string>());
-                var tuning = await _musicTheoryService.GetTuning(new List<string> { NoteNames.E, NoteNames.A, NoteNames.D, NoteNames.G, NoteNames.B, NoteNames.E }, 6);
+                var tuning = InstrumentTunings.Guitar;
                 var model = new GuitarVm(notes, tuning, 13);
 
                 return new JsonResult(model);
@@ -36,11 +36,11 @@ namespace GoodFootTheory.Server.Controllers
 
         [HttpPost]
         [Route("ViewGuitarFretboard")]
-        public async Task<IActionResult> ViewGuitarFretboard([FromBody] GetGuitarFretBoardModel getModel)
+        public async Task<IActionResult> ViewGuitarFretboard([FromBody] GetFretBoardModel getModel)
         {
             try
             {
-                var model = await _musicTheoryService.GetGuitarVm(getModel);
+                var model = await _musicTheoryService.GetGuitarVmV2(getModel);
 
                 return new JsonResult(model);
             }

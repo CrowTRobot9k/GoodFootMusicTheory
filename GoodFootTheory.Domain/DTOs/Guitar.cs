@@ -15,7 +15,7 @@ namespace GoodFootTheory.Domain.DTOs
             GuitarStrings = new List<GuitarString>();
             foreach (var openString in tuning)
             {
-                var guitarString = new GuitarString(allNotes.FirstOrDefault(i => i == openString), allNotes, numberOfFrets);
+                var guitarString = new GuitarString(allNotes.FirstOrDefault(i => i.NoteName == openString.NoteName && i.Octave == openString.Octave), allNotes, numberOfFrets);
                 GuitarStrings.Add(guitarString);
             }
         }

@@ -236,7 +236,7 @@
 
   type Fretboard = {}[];
 
-  interface GetGuitarFretboardModel {
+  interface GetFretBoardModel {
     currentKeyName: string;
     currentChordName: string;
     currentScaleName: string;
@@ -255,7 +255,8 @@
 
       const errorMessage = ref(null);
 
-      const getParams: GetGuitarFretboardModel = reactive({
+      const getParams: GetFretBoardModel = reactive({
+        instrument: 'Guitar',
         currentKeyName: 'E',
         currentChordName: 'Major',
         currentScaleName: 'Major',
@@ -268,10 +269,9 @@
       });
 
       const musicOctaves= ref( ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
-
       const fretWidth = ref(100 / (getParams.numberOfFrets+4));
       let fretStyle = 'width:' + fretWidth.value.toFixed(2) + '%; margin:2px;';
-
+      const instruments = ['Guitar', 'Bass'];
 
       const singleFretMarkPositions = [3, 5, 7, 9, 15, 17, 19, 21];
       const doubleFretMarkPositions = [12, 24];
@@ -289,7 +289,8 @@
         fretStyle: fretStyle,
         singleFretMarkPositions: singleFretMarkPositions,
         doubleFretMarkPositions: doubleFretMarkPositions,
-        musicPlayer: musicPlayer
+        musicPlayer: musicPlayer,
+        instruments:instruments
       };
     },
     async created() {
@@ -347,7 +348,7 @@
       {
         return (strIx==0 && this.doubleFretMarkPositions.indexOf(fretIx) > -1);
       },
-      handleClickFret(event, strIx, fretIx, noteName) {
+      handleClickFret(event, strIx, fretIx, fretNote) {
 
         const elements = document.querySelectorAll('.active-note');
         // 'elements' is a NodeList, which can be iterated using forEach or a for loop
@@ -356,15 +357,16 @@
         });
         event.target.classList.add('active-note');
         this.getParams.currentString = strIx;
-        this.getParams.currentNote = noteName;
+        this.getParams.currentNote = fretNote.noteName;
         this.getParams.currentFret = fretIx;
 
+        let noteName = fretNote.noteName;
         if (noteName.indexOf("/") > -0)
         {
-          noteName = noteName.split("/")[0];
+          noteName = fretNote.noteName.split("/")[0];
         }
 
-        this.musicPlayer.playNote(`${noteName}4`, "4n")
+        this.musicPlayer.playNote(`${noteName}${fretNote.octave}`, "4n")
 
       }
     },
@@ -408,10 +410,16 @@
                       :items="fretBoard.allChordNames"
                       variant="underlined"></v-select>
           </v-col>
+          <!--<v-col cols="2">
+    <v-select label="Select # Of Strings"
+              v-model="getParams.numberOfStrings"
+              :items="numStringsOptions"
+              variant="underlined"></v-select>
+  </v-col>-->
           <v-col cols="2">
-            <v-select label="Select # Of Strings"
-                      v-model="getParams.numberOfStrings"
-                      :items="numStringsOptions"
+            <v-select label="Select Instrument"
+                      v-model="getParams.instrument"
+                      :items="instruments"
                       variant="underlined"></v-select>
           </v-col>
           <v-col cols="2">
@@ -450,7 +458,7 @@
               <div v-for="(fret, fretIx) in guitarStr.frets"
                    :class="['note-fret', { 'single-fretmark': hasSingleFretmark(strIx,fretIx)}, fret.cssClass]"
                    :data-note="fret.fretNote.noteName"
-                   @click="handleClickFret($event,strIx,fretIx,fret.fretNote.noteName)">
+                   @click="handleClickFret($event,strIx,fretIx,fret.fretNote)">
                 <div v-if="hasDoubleFretmark(strIx,fretIx)" class="double-fretmark">
                 </div>
               </div>
