@@ -138,14 +138,14 @@
       opacity: var(--noteDotOpacity);
     }
 
-  .chord-note:before {
 
-    background: red;
-
-  }
 
   .scale-note:before {
     background: #0066ff;
+  }
+
+  .chord-note:before {
+    background: red;
   }
 
   .active-note:before {
@@ -238,9 +238,10 @@
   import { ref } from 'vue';
   import { reactive } from 'vue';
   import * as Tone from "tone";
-  import { SampleLibrary } from '../util/tonejs/SampleLibrary.js'
   import MusicPlayer from '../util/MusicPlayer'
   import { InstrumentNames } from '../types/constants/InstrumentNames'
+  import { NoteLength, NoteLengthValues } from '../types/constants/NoteLengths.js'
+  import { getPropValues } from '../util/util.js'
 
   type Fretboard = {}[];
 
@@ -278,12 +279,19 @@
         currentFret: null
       });
 
-      const musicOctaves= ref( ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
+      const musicOctaves = ref(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
+      const musicDurations = ref(
+        {
+          'whole': 1,
+          'half': 2,
+        })
       const instruments = ['Guitar', 'Bass'];
 
       const singleFretMarkPositions = [3, 5, 7, 9, 15, 17, 19, 21];
       const doubleFretMarkPositions = [12, 24];
       //const tuning = ['E', 'B', 'G', 'D', 'A', 'E'];
+
+      const noteLengths = getPropValues(NoteLength);
 
       const musicPlayer: MusicPlayer = reactive(new MusicPlayer(InstrumentNames.GUITAR_NYLON));
 
@@ -298,7 +306,10 @@
         doubleFretMarkPositions: doubleFretMarkPositions,
         musicPlayer: musicPlayer,
         instruments: instruments,
-        musicOctaves: musicOctaves
+        musicOctaves: musicOctaves,
+        noteLengths: noteLengths,
+        noteLength: NoteLength.Quarter,
+        bpm:60
       };
     },
     async created() {
@@ -353,6 +364,10 @@
         this.getParams.resetTuning = true;
         await this.viewFretboard();
       },
+      inputBpm(e)
+      {
+        this.musicPlayer.setBpm(e.target.value);
+      },
       selectInstrument(value)
       {
         this.getParams.resetTuning = true;
@@ -360,11 +375,13 @@
         {
           case "Guitar":
             this.getParams.numberOfStrings = 6;
-            this.numStringsOptions = [6, 7, 8, 12];
+            this.numStringsOptions = [6, 7, 8];
+            this.musicPlayer.setInstrument("guitar-acoustic")
             break;
           case "Bass":
             this.getParams.numberOfStrings = 4;
-            this.numStringsOptions = [4,5,6]
+            this.numStringsOptions = [4, 5, 6];
+            this.musicPlayer.setInstrument("bass-electric")
             break;
         }
       },
@@ -394,8 +411,37 @@
           noteName = fretNote.noteName.split("/")[0];
         }
 
-        this.musicPlayer.playNote(`${noteName}${fretNote.octave}`, "4n")
+        this.musicPlayer.playNote(`${noteName}${fretNote.octave}`, `${NoteLengthValues[this.noteLength]}n`)
 
+      },
+      asyncplayScale()
+      {
+        let notesInScale = [];
+        let startFret = this.getParams.currentFret || 0;
+        this.fretBoard.guitar.guitarStrings.reverse().forEach(s => {
+          for (let i = startFret; i < s.frets.length; i++)
+          {
+            if (i == startFret + 5)
+            {
+              break;
+            }
+
+            if (s.frets[i].cssClass.indexOf("scale-note")>-1)
+            {
+              notesInScale.push(s.frets[i].fretNote);
+            }
+          }
+        });
+
+        this.musicPlayer.playNotes(notesInScale, `${NoteLengthValues[this.noteLength]}n`)
+      },
+      playChord()
+      {
+        let notesInChord = this.fretBoard.guitar.guitarStrings.flatMap(s => s.frets).filter(f => f.cssClass.indexOf("chord-note")>-1);
+        if (notesInChord && notesInChord.length > 0) {
+          let fretNotes = notesInChord.map(m => m.fretNote);
+          this.musicPlayer.playNotesTogether(fretNotes, `${NoteLengthValues[this.noteLength]}n`);
+        }
       }
     },
   })
@@ -459,9 +505,35 @@
           </v-col>
         </v-row>
         <v-row>
-          <v-col cols="12" class="text-right">
+          <v-col cols="2">
+            <v-select label="Select Note Length"
+                      v-model="noteLength"
+                      :items="noteLengths"
+                      variant="underlined"></v-select>
+          </v-col>
+          <v-col cols="2" class="text-left">
+            <v-number-input label="BPM"
+                            v-model="bpm"
+                            @input="inputBpm"
+                            control-variant="stacked"
+                            reverse></v-number-input>
+          </v-col>
+          <v-col cols="2" class="text-left">
+            <v-btn size="large" @click="playScale">Play Scale</v-btn>
+          </v-col>
+          <v-col cols="2" class="text-left">
+            <v-btn size="large" @click="playChord">Play Chord</v-btn>
+          </v-col>
+          <v-col cols="2" class="text-right">
             <v-btn size="large" @click="viewFretboard">View</v-btn>
+          </v-col>
+          <v-col cols="2" class="text-right">
             <v-btn size="large" @click="resetFretboard">Reset</v-btn>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="12" class="text-left">
+            <v-label>* Click a fret to choose a starting note.</v-label>
           </v-col>
         </v-row>
       </v-container>

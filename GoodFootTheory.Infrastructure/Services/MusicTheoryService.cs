@@ -44,16 +44,7 @@ namespace GoodFootTheory.Infrastructure.Services
 
             model.Guitar.ShowScale(rootNote, scale);
 
-            //default chord to first instance of key;
-            var defaultIndex = 0;
-            if (!string.IsNullOrEmpty(getRequest.CurrentKeyName) && model.Guitar.GuitarStrings.Any())
-            {
-                defaultIndex = model.Guitar.GuitarStrings.LastOrDefault().Frets
-                                                         .Select((value, index) => new { Value = value, Index = index })
-                                                         .FirstOrDefault(f => f.Value.FretNote.NoteName == getRequest.CurrentKeyName).Index;
-            }
-
-            model.Guitar.ShowChord(allNotes, currentNote ?? rootNote, chord, getRequest.CurrentFret ?? defaultIndex);
+            model.Guitar.ShowChord(allNotes, currentNote ?? rootNote, chord, getRequest.CurrentFret ?? 0);
 
             return model;
         }

@@ -1,6 +1,7 @@
 import * as Tone from 'tone'
 import { InstrumentNames } from '../types/constants/InstrumentNames'
 import { distinct } from '../util/util.js'
+import type { MusicNote } from '../types/MusicNote'
 export default class MusicPlayer
 {
   instrumentName: string = "piano";
@@ -9,12 +10,21 @@ export default class MusicPlayer
   noteMapping: []
   constructor(instrumentName: string)
   {
+    this.setInstrument(instrumentName);
+  }
+  setInstrument(instrumentName: string)
+  {
     this.instrumentName = instrumentName;
     const audioFiles = this.getAudioUrls(instrumentName);
     const audioUrls = Object.values(audioFiles).map(module => module.default);
     this.noteMapping = this.mapUrlsToNotes(audioUrls);
   }
-  
+  setBpm(bpm: number)
+  {
+    Tone.Transport.bpm.value = bpm;
+    let test = Tone.getTransport();
+
+  }
   playNote(note: string, duration: string): void
   {
     const sampler = new Tone.Sampler({
@@ -24,6 +34,54 @@ export default class MusicPlayer
 
     Tone.loaded().then(() => {
       sampler.triggerAttackRelease(note, duration);
+    });
+  }
+  playNotesTogether(notes: MusicNote[], duration: string):void
+  {
+    const sampler = new Tone.Sampler({
+      urls: this.noteMapping,
+      release: 1,
+    }).toDestination();
+
+    const formattedNotes = notes.map(n => {
+      return this.getFormatedNote(n);
+    });
+
+    Tone.loaded().then(() => {
+      sampler.triggerAttackRelease(formattedNotes, duration);
+    });
+  }
+  getFormatedNote(note: MusicNote): string
+  {
+    let noteName = note.noteName;
+    if (noteName.indexOf("/") > -0) {
+      noteName = noteName.split("/")[0];
+    }
+    return `${noteName}${note.octave}`;
+  }
+  playNotes(notes: MusicNote[], duration: string): void
+  {
+    //Tone.Transport.stop();
+    //Tone.start();
+    const sampler = new Tone.Sampler({
+      urls: this.noteMapping,
+      release: 1,
+    }).toDestination();
+
+    const formattedNotes = notes.map(n => {
+      return this.getFormatedNote(n);
+    });
+
+    Tone.loaded().then(() =>
+    {
+      //Tone.start();
+      const seq = new Tone.Sequence((time, note) => {
+        sampler.triggerAttackRelease(note, duration, time);
+      }, formattedNotes, '4n');
+
+      seq.loop = false;
+      seq.start(0);
+      Tone.getTransport().start();
     });
   }
 
@@ -41,8 +99,14 @@ export default class MusicPlayer
       case InstrumentNames.GUITAR_NYLON:
         audioFiles = import.meta.glob('../assets/instrument-samples/guitar-nylon/*.mp3', { eager: true });
         break;
+      case InstrumentNames.BASS:
+        audioFiles = import.meta.glob('../assets/instrument-samples/bass-electric/*.mp3', { eager: true });
+        break;
       case InstrumentNames.PIANO:
         audioFiles = import.meta.glob('../assets/instrument-samples/piano/*.mp3', { eager: true });
+        break;
+      default:
+        audioFiles = import.meta.glob('../assets/instrument-samples/guitar-acoustic/*.mp3', { eager: true });
         break;
     }
 
