@@ -74,7 +74,7 @@ export default class MusicPlayer
 
     Tone.loaded().then(() =>
     {
-      //Tone.start();
+      Tone.getTransport().stop();
       const seq = new Tone.Sequence((time, note) => {
         sampler.triggerAttackRelease(note, duration, time);
       }, formattedNotes, '4n');

@@ -414,7 +414,7 @@
         this.musicPlayer.playNote(`${noteName}${fretNote.octave}`, `${NoteLengthValues[this.noteLength]}n`)
 
       },
-      asyncplayScale()
+      async playScale()
       {
         let notesInScale = [];
         let startFret = this.getParams.currentFret || 0;

@@ -14,12 +14,31 @@ namespace GoodFootTheory.Domain.DTOs
         {
             if (tuning.Count < numberOfStrings)
             {
-                var stringsToAdd = numberOfStrings- tuning.Count ;
+                var stringsToAdd = numberOfStrings - tuning.Count;
                 var last = tuning.Last();
-                for (var i = 1; i <= stringsToAdd; i++)
+                var lastRootNote = allNotes.FirstOrDefault(n => n.NoteName == last.NoteName && n.Octave == last.Octave);
+                //Add to bottom of tuning
+                if (lastRootNote != null)
                 {
-                    var noteToAdd = allNotes.FirstOrDefault(n=>n.Id == last.Id - (5*i) );
-                    tuning.Add(noteToAdd);
+                    for (var i = 1; i <= stringsToAdd; i++)
+                    {
+                        var noteToAdd = allNotes.FirstOrDefault(n => n.Id == lastRootNote.Id - (5 * i));
+                        tuning.Add(noteToAdd);
+                    }
+                }
+                // add to top of tuning
+                else
+                {
+                    var first = tuning.FirstOrDefault();
+                    var firstRootNote = allNotes.FirstOrDefault(n => n.NoteName == first.NoteName && n.Octave == first.Octave);
+                    if (firstRootNote != null)
+                    {
+                        for (var i = 1; i <= stringsToAdd; i++)
+                        {
+                            var noteToAdd = allNotes.FirstOrDefault(n => n.Id == firstRootNote.Id + (5 * i));
+                            tuning.Add(noteToAdd);
+                        }
+                    }
                 }
             }
 
