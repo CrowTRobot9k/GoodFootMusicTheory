@@ -2,6 +2,9 @@ import * as Tone from 'tone'
 import { InstrumentNames } from '../types/constants/InstrumentNames'
 import { distinct } from '../util/util.js'
 import type { MusicNote } from '../types/MusicNote'
+import type { FretNote } from '../types/FretNote'
+import { NoteLength, NoteLengthValues } from '../types/constants/NoteLengths.js'
+
 export default class MusicPlayer
 {
   instrumentName: string = "piano";
@@ -21,9 +24,26 @@ export default class MusicPlayer
   }
   setBpm(bpm: number)
   {
-    Tone.Transport.bpm.value = bpm;
-    let test = Tone.getTransport();
+    Tone.getTransport().bpm.value = bpm;
+  }
+  getBpm():number
+  {
+    return Tone.getTransport().bpm.value;
+  }
+  getLengthOfNotePlayback(noteLength: NoteLength): number
+  {
+    const bpm = this.getBpm();
+    const msPerBeat = (60 / bpm) * 1000;
+    const beatsInNote = 4 / NoteLengthValues[noteLength];
+    const lengthOfNote = msPerBeat * beatsInNote;
 
+    return lengthOfNote;
+  }
+  getLengthOfNotesPlayback(notes: MusicNote[], noteLength: NoteLength): number
+  {
+    const lengthOfNote = this.getLengthOfNotePlayback(noteLength);
+    const msOfNotes = lengthOfNote * notes.length;
+    return msOfNotes;
   }
   playNote(note: string, duration: string): void
   {
@@ -36,7 +56,20 @@ export default class MusicPlayer
       sampler.triggerAttackRelease(note, duration);
     });
   }
-  playNotesTogether(notes: MusicNote[], duration: string):void
+  playFretNote(note: MusicNote, noteLength: NoteLength): void
+  {
+    const sampler = new Tone.Sampler({
+      urls: this.noteMapping,
+      release: 1,
+    }).toDestination();
+
+    const duration = NoteLengthValues[noteLength] + "n";
+
+    Tone.loaded().then(() => {
+      sampler.triggerAttackRelease(this.getFormatedNote(note), duration);
+    });
+  }
+  playNotesTogether(notes: MusicNote[], duration: string, callBack?: () => void):void
   {
     const sampler = new Tone.Sampler({
       urls: this.noteMapping,
@@ -49,6 +82,9 @@ export default class MusicPlayer
 
     Tone.loaded().then(() => {
       sampler.triggerAttackRelease(formattedNotes, duration);
+      if (callBack) {
+        callBack();
+      }
     });
   }
   getFormatedNote(note: MusicNote): string
@@ -59,10 +95,37 @@ export default class MusicPlayer
     }
     return `${noteName}${note.octave}`;
   }
-  playNotes(notes: MusicNote[], duration: string): void
+  playFretNotes(notes: FretNote[], noteLength: NoteLength, fretBoard, callBack?: () => void): void {
+
+    const lengthOfNote = this.getLengthOfNotePlayback(noteLength);
+
+    let i = 0;
+    setInterval(() => {
+      if (i <= notes.length && i > 0) {
+        const p = notes[i - 1];
+        fretBoard.guitar.guitarStrings[p.str].frets[p.fret].isActive = false;
+      }
+
+      if (i < notes.length) {
+        const f = notes[i];
+        fretBoard.guitar.guitarStrings[f.str].frets[f.fret].isActive = true;
+        this.playFretNote(notes[i],noteLength)
+      }
+
+
+      i++;
+    }, lengthOfNote)
+
+    const playBackLength = this.getLengthOfNotesPlayback(notes, noteLength);
+
+    setTimeout(() => {
+      if (callBack) {
+        callBack();
+      };
+    }, playBackLength); 
+  }
+  playNotes(notes: MusicNote[], noteLength: NoteLength): void
   {
-    //Tone.Transport.stop();
-    //Tone.start();
     const sampler = new Tone.Sampler({
       urls: this.noteMapping,
       release: 1,
@@ -72,19 +135,33 @@ export default class MusicPlayer
       return this.getFormatedNote(n);
     });
 
+    const duration = NoteLengthValues[noteLength] + "n";
+
     Tone.loaded().then(() =>
     {
-      Tone.getTransport().stop();
+
       const seq = new Tone.Sequence((time, note) => {
         sampler.triggerAttackRelease(note, duration, time);
-      }, formattedNotes, '4n');
+      }, formattedNotes, duration);
 
       seq.loop = false;
       seq.start(0);
       Tone.getTransport().start();
+
+      const playBackLength = this.getLengthOfNotesPlayback(notes, noteLength);
+
+      setTimeout(() => {
+        seq.clear();
+        Tone.getTransport().stop();
+      }, playBackLength); 
+
     });
   }
-
+  stopPlayback(): void {
+    Tone.getTransport().stop();
+    Tone.getTransport().position = 0;
+    Tone.getTransport().cancel(); 
+  }
   getAudioUrls(instrumentName: string)
   {
     let audioFiles: Record<string, string> = {};

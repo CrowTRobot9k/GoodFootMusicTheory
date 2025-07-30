@@ -152,6 +152,10 @@
       background:green;
   }
 
+  .is-active:before {
+      background: yellow;
+  }
+
   .single-fretmark:after, .double-fretmark:before, .double-fretmark:after {
     content: "";
     position: absolute;
@@ -260,7 +264,8 @@
   export default defineComponent({
     data()
     {
-      const fretboard = {};
+      const fretboard = reactive
+      ({ });
 
       const errorMessage = ref(null);
 
@@ -297,6 +302,8 @@
 
       return {
         loading: true,
+        scalePlaying: false,
+        chordPlaying: false,
         fretboard: fretboard,
         getParams: getParams,
         numStringsOptions: [6, 7, 8, 12],
@@ -348,7 +355,7 @@
           }
 
           if (response.status == 200) {
-            this.fretBoard = await response.json();
+            this.fretBoard = reactive(await response.json());
             this.getParams.openStringNoteNames = this.fretBoard.guitar.guitarStrings.map(str => str.stringRootNote.noteName);
             this.getParams.openStringNotes = this.fretBoard.guitar.guitarStrings.map(str => str.stringRootNote);
             this.loading = false;
@@ -414,33 +421,78 @@
         this.musicPlayer.playNote(`${noteName}${fretNote.octave}`, `${NoteLengthValues[this.noteLength]}n`)
 
       },
+      showPlayingNotes(activeNotes)
+      {
+        let bpm = this.musicPlayer.getBpm();
+        let msPerBeat = (60 / bpm) *1000;
+        let beatsInNote = 4 / NoteLengthValues[this.noteLength];
+        let lengthOfNote = msPerBeat * beatsInNote;
+
+        let i = 0; 
+        setInterval(() =>
+        {
+          if (i > activeNotes.length+1 || i >0) {
+            let p = activeNotes[i - 1];
+            this.fretBoard.guitar.guitarStrings[p.str].frets[p.fret].isActive = false;
+          }
+
+          if (i < activeNotes.length)
+          {
+            let f = activeNotes[i];
+            this.fretBoard.guitar.guitarStrings[f.str].frets[f.fret].isActive = true;
+            i++;
+          }
+
+        }, lengthOfNote )        
+      },
       async playScale()
       {
-        let notesInScale = [];
-        let startFret = this.getParams.currentFret || 0;
-        this.fretBoard.guitar.guitarStrings.reverse().forEach(s => {
-          for (let i = startFret; i < s.frets.length; i++)
+        this.scalePlaying = !this.scalePlaying;
+        if (this.scalePlaying) {
+          let notesInScale = [];
+          let startFret = this.getParams.currentFret || 0;
+          for (let s = this.fretBoard.guitar.guitarStrings.length-1; s >= 0; s--)
           {
-            if (i == startFret + 5)
-            {
-              break;
-            }
+            let str = this.fretBoard.guitar.guitarStrings[s];
+            for (let i = startFret; i < str.frets.length; i++) {
+              if (i == startFret + 5) {
+                break;
+              }
 
-            if (s.frets[i].cssClass.indexOf("scale-note")>-1)
-            {
-              notesInScale.push(s.frets[i].fretNote);
+              let fretNote = str.frets[i].fretNote;
+              if (str.frets[i].cssClass.indexOf("scale-note") > -1 && !notesInScale.some(s => s.noteName == fretNote.noteName && s.octave == fretNote.octave)) {
+                fretNote.str = s;
+                fretNote.fret = i;
+                notesInScale.push(fretNote);
+              }
             }
-          }
-        });
+          };
 
-        this.musicPlayer.playNotes(notesInScale, `${NoteLengthValues[this.noteLength]}n`)
+          let vueObj = this;
+          this.musicPlayer.playFretNotes(notesInScale, this.noteLength, this.fretBoard, function ()
+          {
+            vueObj.scalePlaying = !vueObj.scalePlaying;
+          });
+        }
+        else
+        {
+          this.musicPlayer.stopPlayback();
+        }
       },
       playChord()
       {
-        let notesInChord = this.fretBoard.guitar.guitarStrings.flatMap(s => s.frets).filter(f => f.cssClass.indexOf("chord-note")>-1);
-        if (notesInChord && notesInChord.length > 0) {
-          let fretNotes = notesInChord.map(m => m.fretNote);
-          this.musicPlayer.playNotesTogether(fretNotes, `${NoteLengthValues[this.noteLength]}n`);
+        this.chordPlaying = !this.chordPlaying;
+        if (this.chordPlaying) {
+          this.chordPlaying = !this.chordPlaying;
+          let notesInChord = this.fretBoard.guitar.guitarStrings.flatMap(s => s.frets).filter(f => f.cssClass.indexOf("chord-note") > -1);
+          if (notesInChord && notesInChord.length > 0) {
+            let fretNotes = notesInChord.map(m => m.fretNote);
+            this.musicPlayer.playNotesTogether(fretNotes, `${NoteLengthValues[this.noteLength]}n`);
+            this.chordPlaying = !this.chordPlaying;
+          }
+        }
+        else {
+          this.musicPlayer.stopPlayback();
         }
       }
     },
@@ -519,10 +571,16 @@
                             reverse></v-number-input>
           </v-col>
           <v-col cols="2" class="text-left">
-            <v-btn size="large" @click="playScale">Play Scale</v-btn>
+            <v-btn size="large" @click="playScale">
+            <v-icon>{{scalePlaying ?'mdi-stop':'mdi-play'}}</v-icon>
+            Play Scale
+            </v-btn>
           </v-col>
           <v-col cols="2" class="text-left">
-            <v-btn size="large" @click="playChord">Play Chord</v-btn>
+            <v-btn size="large" @click="playChord">
+              <v-icon>{{chordPlaying ?'mdi-stop':'mdi-play'}}</v-icon>
+              Play Chord
+            </v-btn>
           </v-col>
           <v-col cols="2" class="text-right">
             <v-btn size="large" @click="viewFretboard">View</v-btn>
@@ -571,7 +629,7 @@
           <div class="fretboard">
             <div v-for="(guitarStr, strIx) in fretBoard.guitar.guitarStrings" class="string">
               <div v-for="(fret, fretIx) in guitarStr.frets"
-                   :class="['note-fret', { 'single-fretmark': hasSingleFretmark(strIx,fretIx)}, fret.cssClass]"
+                   :class="['note-fret', { 'single-fretmark': hasSingleFretmark(strIx,fretIx)},{ 'is-active': fret.isActive }, fret.cssClass]"
                    :data-note="fret.fretNote.noteName"
                    @click="handleClickFret($event,strIx,fretIx,fret.fretNote)">
                 <div v-if="hasDoubleFretmark(strIx,fretIx)" class="double-fretmark">

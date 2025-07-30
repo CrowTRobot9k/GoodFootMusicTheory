@@ -2,6 +2,17 @@ export function distinct(value, index, self) {
   return self.indexOf(value) === index;
 }
 
+export function distinctBy(array, keys) {
+  var groupedResults = groupBy(array, keys);
+
+  var distinctResults = []
+  for (var gr in groupedResults) {
+    distinctResults.push(groupedResults[gr][0]);
+  }
+  return distinctResults;
+
+}
+
 export function getPropValues(obj)
 {
   var values = [];
