@@ -74,7 +74,7 @@ namespace GoodFootTheory.Domain.DTOs
 
             if (chordNote != null)
             {
-                chordNote.CssClass = "chord-note";
+                chordNote.CssClass+=" chord-note";
             }
         }
     }
