@@ -10,10 +10,11 @@ export default class MusicPlayer
   instrumentName: string = "piano";
   pathToSamples: string = "../assets/instrument-samples/";
   audioUrls: string[] = [];
-  noteMapping: []
-  constructor(instrumentName: string)
+  noteMapping: [];
+  constructor(instrumentName: string, bpm: number)
   {
     this.setInstrument(instrumentName);
+    this.setBpm(bpm);
   }
   setInstrument(instrumentName: string)
   {
@@ -111,7 +112,6 @@ export default class MusicPlayer
         fretBoard.guitar.guitarStrings[f.str].frets[f.fret].isActive = true;
         this.playFretNote(notes[i],noteLength)
       }
-
 
       i++;
     }, lengthOfNote)
