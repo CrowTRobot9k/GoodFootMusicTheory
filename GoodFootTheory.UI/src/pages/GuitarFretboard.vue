@@ -294,11 +294,10 @@
 
       const singleFretMarkPositions = [3, 5, 7, 9, 15, 17, 19, 21];
       const doubleFretMarkPositions = [12, 24];
-      //const tuning = ['E', 'B', 'G', 'D', 'A', 'E'];
 
       const noteLengths = getPropValues(NoteLength);
 
-      const musicPlayer: MusicPlayer = reactive(new MusicPlayer(InstrumentNames.GUITAR_NYLON));
+      const musicPlayer: MusicPlayer = reactive(new MusicPlayer(InstrumentNames.GUITAR_NYLON,120));
 
       return {
         loading: true,
@@ -316,7 +315,7 @@
         musicOctaves: musicOctaves,
         noteLengths: noteLengths,
         noteLength: NoteLength.Quarter,
-        bpm:60
+        bpm:120
       };
     },
     async created() {
@@ -371,9 +370,9 @@
         this.getParams.resetTuning = true;
         await this.viewFretboard();
       },
-      inputBpm(e)
+      inputBpm(bpm)
       {
-        this.musicPlayer.setBpm(e.target.value);
+        this.musicPlayer.setBpm(bpm);
       },
       selectInstrument(value)
       {
@@ -566,14 +565,14 @@
           <v-col cols="2" class="text-left">
             <v-number-input label="BPM"
                             v-model="bpm"
-                            @input="inputBpm"
+                            @update:modelValue="inputBpm"
                             control-variant="stacked"
                             reverse></v-number-input>
           </v-col>
           <v-col cols="2" class="text-left">
             <v-btn size="large" @click="playScale">
-            <v-icon>{{scalePlaying ?'mdi-stop':'mdi-play'}}</v-icon>
-            Play Scale
+              <v-icon>{{scalePlaying ?'mdi-stop':'mdi-play'}}</v-icon>
+              Play Scale
             </v-btn>
           </v-col>
           <v-col cols="2" class="text-left">
@@ -583,10 +582,10 @@
             </v-btn>
           </v-col>
           <v-col cols="2" class="text-right">
-            <v-btn size="large" @click="viewFretboard">View</v-btn>
+            <v-btn size="large" @click="resetFretboard">Reset Tuning</v-btn>
           </v-col>
           <v-col cols="2" class="text-right">
-            <v-btn size="large" @click="resetFretboard">Reset</v-btn>
+            <v-btn size="large" color="primary" @click="viewFretboard" class="w-100">View</v-btn>
           </v-col>
         </v-row>
         <v-row>
