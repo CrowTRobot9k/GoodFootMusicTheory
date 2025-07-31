@@ -69,7 +69,8 @@ namespace GoodFootTheory.Domain.DTOs
 
         public void ShowChord(List<MusicNote> notesInChord, int startFret)
         {
-            var chordNote = Frets.GetRange(startFret, Frets.Count() - startFret)
+
+            var chordNote = Frets.GetRange(startFret, 4)
                 .FirstOrDefault(i => notesInChord.Select(n => n.NoteName).Contains(i.FretNote.NoteName));
 
             if (chordNote != null)
