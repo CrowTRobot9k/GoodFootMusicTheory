@@ -120,7 +120,7 @@ insert into #scaleNotes values
 ('Harmonic Minor',2),
 ('Harmonic Minor',1),
 ('Harmonic Minor',3),
-('Harmonic Minor',2)
+('Harmonic Minor',1)
 
 
 insert into #scaleNotes values
