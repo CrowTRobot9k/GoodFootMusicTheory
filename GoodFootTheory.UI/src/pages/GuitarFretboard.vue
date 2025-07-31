@@ -303,7 +303,6 @@
       return {
         loading: true,
         scalePlaying: false,
-        chordPlaying: false,
         fretboard: fretboard,
         getParams: getParams,
         numStringsOptions: [6, 7, 8, 12],
@@ -421,6 +420,14 @@
         this.musicPlayer.playNote(`${noteName}${fretNote.octave}`, `${NoteLengthValues[this.noteLength]}n`)
 
       },
+      clearPlayingNotes()
+      {
+        this.fretBoard.guitar.guitarStrings.forEach(s => {
+          s.frets.forEach(f => {
+            f.isActive = false;
+          });
+        });
+      },
       showPlayingNotes(activeNotes)
       {
         let bpm = this.musicPlayer.getBpm();
@@ -476,24 +483,17 @@
         }
         else
         {
-          this.musicPlayer.stopPlayback();
+          this.musicPlayer.stopPlayback(this.clearPlayingNotes());
         }
       },
       playChord()
       {
-        this.chordPlaying = !this.chordPlaying;
-        if (this.chordPlaying) {
           this.chordPlaying = !this.chordPlaying;
           let notesInChord = this.fretBoard.guitar.guitarStrings.flatMap(s => s.frets).filter(f => f.cssClass.indexOf("chord-note") > -1);
           if (notesInChord && notesInChord.length > 0) {
             let fretNotes = notesInChord.map(m => m.fretNote);
             this.musicPlayer.playNotesTogether(fretNotes, `${NoteLengthValues[this.noteLength]}n`);
-            this.chordPlaying = !this.chordPlaying;
           }
-        }
-        else {
-          this.musicPlayer.stopPlayback();
-        }
       }
     },
   })
@@ -578,7 +578,7 @@
           </v-col>
           <v-col cols="2" class="text-left">
             <v-btn size="large" @click="playChord">
-              <v-icon>{{chordPlaying ?'mdi-stop':'mdi-play'}}</v-icon>
+              <v-icon>mdi-play</v-icon>
               Play Chord
             </v-btn>
           </v-col>

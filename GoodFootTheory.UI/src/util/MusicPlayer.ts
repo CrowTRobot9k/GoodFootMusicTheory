@@ -10,10 +10,12 @@ export default class MusicPlayer
   instrumentName: string = "piano";
   pathToSamples: string = "../assets/instrument-samples/";
   audioUrls: string[] = [];
-  noteMapping: []
-  constructor(instrumentName: string)
+  noteMapping: [];
+  fretPlayInterval: number | undefined;
+  constructor(instrumentName: string, bpm: number)
   {
     this.setInstrument(instrumentName);
+    this.setBpm(bpm);
   }
   setInstrument(instrumentName: string)
   {
@@ -100,7 +102,7 @@ export default class MusicPlayer
     const lengthOfNote = this.getLengthOfNotePlayback(noteLength);
 
     let i = 0;
-    setInterval(() => {
+    this.fretPlayInterval = setInterval(() => {
       if (i <= notes.length && i > 0) {
         const p = notes[i - 1];
         fretBoard.guitar.guitarStrings[p.str].frets[p.fret].isActive = false;
@@ -112,17 +114,15 @@ export default class MusicPlayer
         this.playFretNote(notes[i],noteLength)
       }
 
-
       i++;
+      if (i > notes.length) {
+        clearInterval(this.fretPlayInterval);
+        this.fretPlayInterval = undefined;
+        if (callBack) {
+          callBack();
+        }
+      }
     }, lengthOfNote)
-
-    const playBackLength = this.getLengthOfNotesPlayback(notes, noteLength);
-
-    setTimeout(() => {
-      if (callBack) {
-        callBack();
-      };
-    }, playBackLength); 
   }
   playNotes(notes: MusicNote[], noteLength: NoteLength): void
   {
@@ -157,10 +157,17 @@ export default class MusicPlayer
 
     });
   }
-  stopPlayback(): void {
+  stopPlayback(callBack?: () => void): void {
     Tone.getTransport().stop();
     Tone.getTransport().position = 0;
-    Tone.getTransport().cancel(); 
+    Tone.getTransport().cancel();
+    if (this.fretPlayInterval) {
+      clearInterval(this.fretPlayInterval);
+      this.fretPlayInterval = undefined;
+    }
+    if (callBack) {
+      callBack();
+    }
   }
   getAudioUrls(instrumentName: string)
   {
