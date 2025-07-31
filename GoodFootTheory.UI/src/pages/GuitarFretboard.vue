@@ -570,19 +570,19 @@
                             reverse></v-number-input>
           </v-col>
           <v-col cols="2" class="text-left">
-            <v-btn size="large" @click="playScale">
+            <v-btn size="large" @click="playScale" class="w-100">
               <v-icon>{{scalePlaying ?'mdi-stop':'mdi-play'}}</v-icon>
               Play Scale
             </v-btn>
           </v-col>
           <v-col cols="2" class="text-left">
-            <v-btn size="large" @click="playChord">
+            <v-btn size="large" @click="playChord" class="w-100">
               <v-icon>mdi-play</v-icon>
               Play Chord
             </v-btn>
           </v-col>
           <v-col cols="2" class="text-right">
-            <v-btn size="large" @click="resetFretboard">Reset Tuning</v-btn>
+            <v-btn size="large" @click="resetFretboard" class="w-100">Reset Tuning</v-btn>
           </v-col>
           <v-col cols="2" class="text-right">
             <v-btn size="large" color="primary" @click="viewFretboard" class="w-100">View</v-btn>
