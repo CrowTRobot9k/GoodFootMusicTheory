@@ -294,16 +294,14 @@
 
       const singleFretMarkPositions = [3, 5, 7, 9, 15, 17, 19, 21];
       const doubleFretMarkPositions = [12, 24];
-      //const tuning = ['E', 'B', 'G', 'D', 'A', 'E'];
 
       const noteLengths = getPropValues(NoteLength);
 
-      const musicPlayer: MusicPlayer = reactive(new MusicPlayer(InstrumentNames.GUITAR_NYLON));
+      const musicPlayer: MusicPlayer = reactive(new MusicPlayer(InstrumentNames.GUITAR_NYLON,120));
 
       return {
         loading: true,
         scalePlaying: false,
-        chordPlaying: false,
         fretboard: fretboard,
         getParams: getParams,
         numStringsOptions: [6, 7, 8, 12],
@@ -316,7 +314,7 @@
         musicOctaves: musicOctaves,
         noteLengths: noteLengths,
         noteLength: NoteLength.Quarter,
-        bpm:60
+        bpm:120
       };
     },
     async created() {
@@ -371,9 +369,9 @@
         this.getParams.resetTuning = true;
         await this.viewFretboard();
       },
-      inputBpm(e)
+      inputBpm(bpm)
       {
-        this.musicPlayer.setBpm(e.target.value);
+        this.musicPlayer.setBpm(bpm);
       },
       selectInstrument(value)
       {
@@ -420,6 +418,14 @@
 
         this.musicPlayer.playNote(`${noteName}${fretNote.octave}`, `${NoteLengthValues[this.noteLength]}n`)
 
+      },
+      clearPlayingNotes()
+      {
+        this.fretBoard.guitar.guitarStrings.forEach(s => {
+          s.frets.forEach(f => {
+            f.isActive = false;
+          });
+        });
       },
       showPlayingNotes(activeNotes)
       {
@@ -476,24 +482,17 @@
         }
         else
         {
-          this.musicPlayer.stopPlayback();
+          this.musicPlayer.stopPlayback(this.clearPlayingNotes());
         }
       },
       playChord()
       {
-        this.chordPlaying = !this.chordPlaying;
-        if (this.chordPlaying) {
           this.chordPlaying = !this.chordPlaying;
           let notesInChord = this.fretBoard.guitar.guitarStrings.flatMap(s => s.frets).filter(f => f.cssClass.indexOf("chord-note") > -1);
           if (notesInChord && notesInChord.length > 0) {
             let fretNotes = notesInChord.map(m => m.fretNote);
             this.musicPlayer.playNotesTogether(fretNotes, `${NoteLengthValues[this.noteLength]}n`);
-            this.chordPlaying = !this.chordPlaying;
           }
-        }
-        else {
-          this.musicPlayer.stopPlayback();
-        }
       }
     },
   })
@@ -566,27 +565,27 @@
           <v-col cols="2" class="text-left">
             <v-number-input label="BPM"
                             v-model="bpm"
-                            @input="inputBpm"
+                            @update:modelValue="inputBpm"
                             control-variant="stacked"
                             reverse></v-number-input>
           </v-col>
           <v-col cols="2" class="text-left">
             <v-btn size="large" @click="playScale">
-            <v-icon>{{scalePlaying ?'mdi-stop':'mdi-play'}}</v-icon>
-            Play Scale
+              <v-icon>{{scalePlaying ?'mdi-stop':'mdi-play'}}</v-icon>
+              Play Scale
             </v-btn>
           </v-col>
           <v-col cols="2" class="text-left">
             <v-btn size="large" @click="playChord">
-              <v-icon>{{chordPlaying ?'mdi-stop':'mdi-play'}}</v-icon>
+              <v-icon>mdi-play</v-icon>
               Play Chord
             </v-btn>
           </v-col>
           <v-col cols="2" class="text-right">
-            <v-btn size="large" @click="viewFretboard">View</v-btn>
+            <v-btn size="large" @click="resetFretboard">Reset Tuning</v-btn>
           </v-col>
           <v-col cols="2" class="text-right">
-            <v-btn size="large" @click="resetFretboard">Reset</v-btn>
+            <v-btn size="large" color="primary" @click="viewFretboard" class="w-100">View</v-btn>
           </v-col>
         </v-row>
         <v-row>
