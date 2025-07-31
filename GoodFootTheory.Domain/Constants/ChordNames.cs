@@ -10,6 +10,8 @@ namespace GoodFootTheory.Domain.Constants
     {
         public const string Major = "Major";
         public const string Minor = "Minor";
-        public static List<string> AllChordNames = new List<string> { Major, Minor };
+        public const string Diminished = "Diminished";
+        public const string Augmented = "Augmented";
+        public static List<string> AllChordNames = new List<string> { Major, Minor, Diminished, Augmented };
     }
 }

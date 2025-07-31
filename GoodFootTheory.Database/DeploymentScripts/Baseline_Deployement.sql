@@ -67,7 +67,7 @@ using
 	values 
 	('Major'),
 	('Minor'),
-	('Harmonic Minor'),
+	('Gypsy Major'),
 	('Pentatonic')
 ) as s (MusicKey)
 on t.MusicKey = s.MusicKey
@@ -81,8 +81,13 @@ using
 	values 
 	('Major'),
 	('Minor'),
+	('Melodic Minor'),
 	('Harmonic Minor'),
-	('Pentatonic')
+	('Gypsy Major'),
+	('Gypsy Minor'),
+	('Pentatonic Minor'),
+	('Pentatonic Major'),
+	('Pentatonic Blues')
 ) as s (ScaleName)
 on t.ScaleName = s.ScaleName
 when not matched then
@@ -113,6 +118,16 @@ values
 ('Minor',2),
 ('Minor',2) 
 
+insert into #scaleNotes 
+values
+('Melodic Minor',2),
+('Melodic Minor',1),
+('Melodic Minor',2),
+('Melodic Minor',2),
+('Melodic Minor',2),
+('Melodic Minor',2),
+('Melodic Minor',1) 
+
 insert into #scaleNotes values
 ('Harmonic Minor',2),
 ('Harmonic Minor',1),
@@ -122,14 +137,45 @@ insert into #scaleNotes values
 ('Harmonic Minor',3),
 ('Harmonic Minor',2)
 
+insert into #scaleNotes values
+('Gypsy Major',1),
+('Gypsy Major',3),
+('Gypsy Major',1),
+('Gypsy Major',2),
+('Gypsy Major',1),
+('Gypsy Major',3),
+('Gypsy Major',1)
 
 insert into #scaleNotes values
-('Pentatonic',3),
-('Pentatonic',2),
-('Pentatonic',1),
-('Pentatonic',1),
-('Pentatonic',3),
-('Pentatonic',2)
+('Gypsy Minor',2),
+('Gypsy Minor',1),
+('Gypsy Minor',3),
+('Gypsy Minor',1),
+('Gypsy Minor',1),
+('Gypsy Minor',3),
+('Gypsy Minor',1)
+
+insert into #scaleNotes values
+('Pentatonic Major',2),
+('Pentatonic Major',2),
+('Pentatonic Major',3),
+('Pentatonic Major',2),
+('Pentatonic Major',3)
+
+insert into #scaleNotes values
+('Pentatonic Minor',3),
+('Pentatonic Minor',2),
+('Pentatonic Minor',2),
+('Pentatonic Minor',3),
+('Pentatonic Minor',2)
+
+insert into #scaleNotes values
+('Pentatonic Blues',3),
+('Pentatonic Blues',2),
+('Pentatonic Blues',1),
+('Pentatonic Blues',1),
+('Pentatonic Blues',3),
+('Pentatonic Blues',2)
 
 merge MusicScaleNote as t
 using 
@@ -154,7 +200,9 @@ using
 (
 	values 
 	('Major'),
-	('Minor')
+	('Minor'),
+	('Diminished'),
+	('Augmented')
 ) as s (ChordName)
 on t.ChordName = s.ChordName
 when not matched then
@@ -174,6 +222,14 @@ insert into #chordNotes values
 ('Minor',3),
 ('Minor',4)
 
+insert into #chordNotes values
+('Diminished',3),
+('Diminished',3)
+
+insert into #chordNotes values
+('Augmented',4),
+('Augmented',4)
+
 merge ChordNote as t
 using 
 (
@@ -181,7 +237,7 @@ using
 	from #chordNotes cn
 	join Chord c on cn.ChordName = c.ChordName
 ) as s
-on t.ChordId = s.Id and t.Interval = s.Interval
+on t.ChordId = s.Id 
 when not matched then insert
 (
 	ChordId,
