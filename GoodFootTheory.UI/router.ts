@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomePage from './src/pages/HomePage.vue';
 import GuitarFretboard from './src/pages/GuitarFretboard.vue';
-import DrumSheets from './src/pages/DrumSheets.vue';
+import MusicSheets from './src/pages/MusicSheets.vue';
 
 const routes = [
   {
@@ -15,9 +15,9 @@ const routes = [
     component: GuitarFretboard,
   },
   {
-    path: '/drumsheets',
-    name: 'drumsheets',
-    component: DrumSheets,
+    path: '/musicsheets',
+    name: 'musicsheets',
+    component: MusicSheets,
   },
 ];
 

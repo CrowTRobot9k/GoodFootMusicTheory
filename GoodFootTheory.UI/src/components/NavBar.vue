@@ -30,17 +30,19 @@
         <router-link to="/guitarfretboard">Guitar Fretboard</router-link>
       </v-btn>
       <v-btn value="recent">
-        <v-icon icon="mdi-timer-music"></v-icon>
-        <router-link to="/drumsheets">Drum Sheets</router-link>
+        <v-icon icon="mdi-music-box-multiple-outline"></v-icon>
+        <router-link to="/musicsheets">Music Sheets</router-link>
       </v-btn>
     </div>
   </v-app-bar>
   <v-navigation-drawer v-model="drawer"
                        absolute
                        temporary>
-    <v-list-item link title="Guitar Fretboard" prepend-icon="mdi-guitar-electric">
+    <v-list-item prepend-icon="mdi-guitar-electric">
+      <router-link to="/guitarfretboard">Guitar Fretboard</router-link>
     </v-list-item>
-    <v-list-item link title="Drum Sheets" prepend-icon="mdi-timer-music">
+    <v-list-item prepend-icon="mdi-music-box-multiple-outline">
+      <router-link to="/musicsheets">Music Sheets</router-link>
     </v-list-item>
   </v-navigation-drawer>
 </template>
